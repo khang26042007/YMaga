@@ -85,47 +85,8 @@
 ---
 
 #### Bài viết gợi ý
+
 *(phát triển ở giai đoạn sau)*
-
-`/home/for-you`
-- Request method: `GET`
-- Trả về dữ liệu các bài viết gợi ý
-- Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
-- Ví dụ response:
-
-##### Thành công (mã 200):
-```json
-{
-    "status": "success",
-    "data": {
-        "posts": [
-            {
-                "id": "postid1",
-                "slug": "/duong-dan-den-bai-viet-1",
-                "title": "Tiêu đề bài viết 1",
-                "subtitle": "Tóm tắt bài viết 1",
-                "cover": "http://example.com/img/cover1.jpg",
-                "timestamp": "2026-04-12T00:00:00+07:00"
-            }, 
-            {
-                "id": "postid2",
-                "slug": "/duong-dan-den-bai-viet-2",
-                "title": "Tiêu đề bài viết 2",
-                "subtitle": "Tóm tắt bài viết 2",
-                "cover": "http://example.com/img/cover2.jpg",
-                "timestamp": "2026-04-13T00:00:00+07:00"
-            }
-        ]
-    }
-}
-```
-##### Lỗi (mã 5xx):
-```json
-{
-    "status": "error",
-    "msg": "[thông báo lỗi]"
-}
-```
 
 ---
 
@@ -155,7 +116,8 @@
                     "slug": "/duong-dan-den-topic-1",
                     "title": "Tiêu đề topic 1",
                     "description": "Mô tả topic 1",
-                    "cover": "http://example.com/img/topic1.jpg"
+                    "cover": "http://example.com/img/topic1.jpg",
+                    "posts_count": 100,
                 },
                 {
                     "id": "topicid2",
@@ -163,6 +125,7 @@
                     "title": "Tiêu đề topic 2",
                     "description": "Mô tả topic 2",
                     "cover": "http://example.com/img/topic2.jpg",
+                    "posts_count": 100,
                 }
             ], // danh sách kết quả topic
         },
@@ -174,7 +137,8 @@
                     "slug": "/duong-dan-den-bai-viet-1",
                     "title": "Tiêu đề bài viết 1",
                     "description": "Mô tả bài viết 1",
-                    "cover": "http://example.com/img/cover1.jpg"
+                    "cover": "http://example.com/img/cover1.jpg",
+                    "timestamp": "2026-04-14T07:00:00+07:00"
                 },
                 {
                     "id": "postid2",
@@ -182,6 +146,7 @@
                     "title": "Tiêu đề bài viết 2",
                     "description": "Mô tả bài viết 2",
                     "cover": "http://example.com/img/cover2.jpg",
+                    "timestamp": "2026-04-14T07:00:00+07:00"
                 }
             ], // danh sách kết quả bài viết
         }
@@ -244,6 +209,7 @@
         "title": "Tiêu đề topic 1",
         "description": "Mô tả topic 1",
         "cover": "http://example.com/img/topic1.jpg",
+        "posts_count": 100,
         "links": [
             {
                 "title": "Link liên quan 1",
@@ -254,6 +220,31 @@
                 "url": "http://banhkhuc.net/link-2.html", // URL
             }
         ],
+    }
+}
+```
+
+##### Lỗi (mã 5xx):
+```json
+{
+    "status": "error",
+    "msg": "[thông báo lỗi]"
+}
+```
+
+---
+
+#### Dach sách bài viết trong topic
+`/topic/{id}/posts`
+- Request method: `GET`
+- Trả về thông tin topic theo `id`
+- Ví dụ response:
+
+##### Thành công (mã 200):
+```json
+{
+    "status": "success",
+    "data": {
         "posts": [
             {
                 "id": "postid1",
@@ -271,7 +262,7 @@
                 "cover": "http://example.com/img/cover2.jpg",
                 "timestamp": "2026-04-13T00:00:00+07:00"
             }
-        ] // danh sách bài viết trong topic
+        ]
     }
 }
 ```
@@ -442,7 +433,7 @@
 
 |Key|Value|Ghi chú|
 |:--|:----|------|
-|`user`|Tên người dùng||
+|`username`|Tên người dùng||
 |`content`|Nội dung bình luận||
 |`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
 |`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
@@ -450,7 +441,7 @@
 - Ví dụ request body:
 ```json
 {
-    "user": "username1",
+    "username": "username1",
     "content": "Nội dung bình luận 1",
     "rating": 3,
     "img_url": "http://example.com/upload/img1.jpg" // có thể null
@@ -505,6 +496,91 @@
 
 ---
 
+#### Chỉnh sửa bình luận topic
+`/topic/{id}/comment`
+- Request method: `PUT`
+- Xử lý việc chỉnh sửa bình luận trên topic
+- API nhận bình luận của người dùng, kiểm duyệt qua hệ thống AI
+- Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
+- Nếu xác thực thất bại, trả về lỗi **Lỗi xác thực**, mã **401**
+- Nếu bình luận không tồn tại trong database, trả về lỗi **Không tìm thấy**, mã **404**
+- Lưu ý cho frontend: 
+    - Trong trường hợp có ảnh đính kèm, thực hiện *upload ảnh lên hệ thống trước*, API sẽ trả về URL của ảnh đó trên hệ thống. Khi đó mới thực hiện đăng tải bình luận kèm URL ảnh. 
+    - Có thể có 3 trường hợp:
+        - Bình luận được duyệt: trả về thông báo **Thành công**, mã **200**
+        - Bình luận bị tạm giữ lại: trả về thông báo **Đang kiểm duyệt**, mã **202**
+        - Bình luận bị chặn: trả về thông báo **Bị chặn**, mã **403**
+    - Trong trường hợp bình luận bị giữ lại hoặc bị chặn, frontend hiển thị chính xác thông báo lỗi `msg` được trả về từ API.
+- Yêu cầu request body:
+
+|Key|Value|Ghi chú|
+|:--|:----|------|
+|`username`|Tên người dùng||
+|`content`|Nội dung bình luận||
+|`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
+|`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
+
+- Ví dụ request body:
+```json
+{
+    "username": "username1",
+    "content": "Nội dung bình luận 1",
+    "rating": 3,
+    "img_url": "http://example.com/upload/img1.jpg" // có thể null
+}
+```
+
+- Ví dụ response:
+
+##### Thành công (mã 200):
+```json
+{
+    "status": "success"
+}
+```
+
+##### Đang kiểm duyệt (mã 202):
+```json
+{
+    "status": "pending",
+    "msg": "Bình luận của bạn đang được kiểm duyệt trước khi đăng tải."
+}
+```
+
+##### Lỗi xác thực (mã 401):
+```json
+{
+    "status": "error",
+    "msg": "Lỗi xác thực"
+}
+```
+
+##### Bị chặn (mã 403):
+```json
+{
+    "status": "error",
+    "msg": "Bình luận của bạn bị chặn do vi phạm Tiêu chuẩn cộng đồng."
+}
+```
+
+##### Không tìm thấy (mã 404):
+```json
+{
+    "status": "error",
+    "msg": "Bình luận không tồn tại"
+}
+```
+
+##### Lỗi (mã 5xx):
+```json
+{
+    "status": "error",
+    "msg": "[thông báo lỗi]"
+}
+```
+
+---
+
 #### Xoá bình luận khỏi topic
 `/topic/{id}/comment?id={cmt-id}`
 - Request method: `DELETE`
@@ -525,6 +601,14 @@
 {
     "status": "error",
     "msg": "Lỗi xác thực"
+}
+```
+
+##### Không tìm thấy (mã 404):
+```json
+{
+    "status": "error",
+    "msg": "Bình luận không tồn tại"
 }
 ```
 
@@ -768,7 +852,7 @@
 
 |Key|Value|Ghi chú|
 |:--|:----|------|
-|`user`|Tên người dùng||
+|`username`|Tên người dùng||
 |`content`|Nội dung bình luận||
 |`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
 |`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
@@ -776,7 +860,7 @@
 - Ví dụ request body:
 ```json
 {
-    "user": "username1",
+    "username": "username1",
     "content": "Nội dung bình luận 1",
     "rating": 3,
     "img_url": "http://example.com/upload/img1.jpg"
@@ -831,6 +915,91 @@
 
 ---
 
+#### Chỉnh sửa bình luận bài viết
+`/post/{id}/comment`
+- Request method: `PUT`
+- Xử lý việc chỉnh sửa bình luận trên bài viết
+- API nhận bình luận của người dùng, kiểm duyệt qua hệ thống AI
+- Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
+- Nếu xác thực thất bại, trả về lỗi **Lỗi xác thực**, mã **401**
+- Nếu bình luận không tồn tại trong database, trả về lỗi **Không tìm thấy**, mã **404**
+- Lưu ý cho frontend: 
+    - Trong trường hợp có ảnh đính kèm, thực hiện *upload ảnh lên hệ thống trước*, API sẽ trả về URL của ảnh đó trên hệ thống. Khi đó mới thực hiện đăng tải bình luận kèm URL ảnh. 
+    - Có thể có 3 trường hợp:
+        - Bình luận được duyệt: trả về thông báo **Thành công**, mã **200**
+        - Bình luận bị tạm giữ lại: trả về thông báo **Đang kiểm duyệt**, mã **202**
+        - Bình luận bị chặn: trả về thông báo **Bị chặn**, mã **403**
+    - Trong trường hợp bình luận bị giữ lại hoặc bị chặn, frontend hiển thị chính xác thông báo lỗi `msg` được trả về từ API.
+- Yêu cầu request body:
+
+|Key|Value|Ghi chú|
+|:--|:----|------|
+|`username`|Tên người dùng||
+|`content`|Nội dung bình luận||
+|`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
+|`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
+
+- Ví dụ request body:
+```json
+{
+    "username": "username1",
+    "content": "Nội dung bình luận 1",
+    "rating": 3,
+    "img_url": "http://example.com/upload/img1.jpg" // có thể null
+}
+```
+
+- Ví dụ response:
+
+##### Thành công (mã 200):
+```json
+{
+    "status": "success"
+}
+```
+
+##### Đang kiểm duyệt (mã 202):
+```json
+{
+    "status": "pending",
+    "msg": "Bình luận của bạn đang được kiểm duyệt trước khi đăng tải."
+}
+```
+
+##### Lỗi xác thực (mã 401):
+```json
+{
+    "status": "error",
+    "msg": "Lỗi xác thực"
+}
+```
+
+##### Bị chặn (mã 403):
+```json
+{
+    "status": "error",
+    "msg": "Bình luận của bạn bị chặn do vi phạm Tiêu chuẩn cộng đồng."
+}
+```
+
+##### Không tìm thấy (mã 404):
+```json
+{
+    "status": "error",
+    "msg": "Bình luận không tồn tại"
+}
+```
+
+##### Lỗi (mã 5xx):
+```json
+{
+    "status": "error",
+    "msg": "[thông báo lỗi]"
+}
+```
+
+---
+
 #### Xoá bình luận khỏi bài viết
 `/post/{id}/comment?id={cmt-id}`
 - Request method: `DELETE`
@@ -851,6 +1020,14 @@
 {
     "status": "error",
     "msg": "Lỗi xác thực"
+}
+```
+
+##### Không tìm thấy (mã 404):
+```json
+{
+    "status": "error",
+    "msg": "Bình luận không tồn tại"
 }
 ```
 
