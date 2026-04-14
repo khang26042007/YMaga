@@ -249,12 +249,11 @@
     "msg": "Lỗi xác thực"
 }
 ```
-
 ##### Không tìm thấy (mã 404):
 ```json
 {
     "status": "error",
-    "msg": "Bình luận không tồn tại"
+    "msg": "Topic không tồn tại"
 }
 ```
 
@@ -307,14 +306,6 @@
 {
     "status": "error",
     "msg": "Lỗi xác thực"
-}
-```
-
-##### Không tìm thấy (mã 404):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận không tồn tại"
 }
 ```
 
@@ -482,14 +473,6 @@
 }
 ```
 
-##### Không tìm thấy (mã 404):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận không tồn tại"
-}
-```
-
 ##### Lỗi (mã 5xx):
 ```json
 {
@@ -530,7 +513,7 @@
 ```json
 {
     "status": "error",
-    "msg": "Bình luận không tồn tại"
+    "msg": "Liên kết không tồn tại"
 }
 ```
 
@@ -734,7 +717,11 @@
         "tags": [
             "Từ khoá 1",
             "Từ khoá 2"
-        ]
+        ],
+        "status": "published",
+        "created_at": "2026-04-14T06:50:59+07:00",
+        "updated_at": "2026-04-14T06:50:59+07:00",
+        "published_at": "2026-04-14T06:50:59+07:00"
     }
 }
 ```
@@ -785,7 +772,7 @@
 ```json
 {
     "status": "error",
-    "msg": "Bình luận không tồn tại"
+    "msg": "Bài viết không tồn tại"
 }
 ```
 
@@ -838,7 +825,7 @@
 ```json
 {
     "status": "error",
-    "msg": "Bình luận không tồn tại"
+    "msg": "Bài viết không tồn tại"
 }
 ```
 
@@ -940,7 +927,7 @@
                 "id": "postid1",
                 "slug": "/duong-dan-den-bai-viet-1",
                 "title": "Tiêu đề bài viết 1",
-                "description": "Mô tả bài viết 1",
+                "subtitle": "Tóm tắt bài viết 1",
                 "cover": "http://example.com/img/cover1.jpg",
                 "created_at": "2026-04-14T07:00:00+07:00"
             },
@@ -948,7 +935,7 @@
                 "id": "postid2",
                 "slug": "/duong-dan-den-bai-viet-2",
                 "title": "Tiêu đề bài viết 2",
-                "description": "Mô tả bài viết 2",
+                "subtitle": "Tóm tắt bài viết 2",
                 "cover": "http://example.com/img/cover2.jpg",
                 "created_at": "2026-04-14T07:00:00+07:00"
             }
@@ -1021,7 +1008,6 @@
 
 ---
 
-
 #### Danh sách bình luận bị gắn cờ
 `/admin/flagged-comments`
 - Request method: `GET`
@@ -1074,14 +1060,6 @@
 {
     "status": "error",
     "msg": "Lỗi xác thực"
-}
-```
-
-##### Không tìm thấy (mã 404):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận không tồn tại"
 }
 ```
 

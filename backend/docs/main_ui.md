@@ -136,7 +136,7 @@
                     "id": "postid1",
                     "slug": "/duong-dan-den-bai-viet-1",
                     "title": "Tiêu đề bài viết 1",
-                    "description": "Mô tả bài viết 1",
+                    "subtitle": "Tóm tắt bài viết 1",
                     "cover": "http://example.com/img/cover1.jpg",
                     "timestamp": "2026-04-14T07:00:00+07:00"
                 },
@@ -144,7 +144,7 @@
                     "id": "postid2",
                     "slug": "/duong-dan-den-bai-viet-2",
                     "title": "Tiêu đề bài viết 2",
-                    "description": "Mô tả bài viết 2",
+                    "subtitle": "Tóm tắt bài viết 2",
                     "cover": "http://example.com/img/cover2.jpg",
                     "timestamp": "2026-04-14T07:00:00+07:00"
                 }
