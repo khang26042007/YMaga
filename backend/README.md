@@ -57,6 +57,7 @@ Bấm vào từng Route để xem chi tiết.
 |[`/admin/topic/{id}`](docs/admin_ui.md#chi-tiết-topic)|`GET`|Chi tiết topic|
 |[`/admin/topic/{id}`](docs/admin_ui.md#xoá-topic)|`DELETE`|Xoá topic và các bài viết trong topic|
 |[`/admin/topic/{id}`](docs/admin_ui.md#chỉnh-sửa-topic)|`PUT`|Chỉnh sửa thông tin topic|
+|[`/admin/topic/{id}/posts`](docs/admin_ui.md#chỉnh-sửa-topic)|`GET`|Danh sách bài viết trong topic|
 |[`/admin/topic/{id}/add-link`](docs/admin_ui.md#thêm-liên-kết-trong-topic)|`POST`|Thêm liên kết trong topic|
 |[`/admin/topic-link/{link-id}`](docs/admin_ui.md#chỉnh-sửa-liên-kết-trong-topic)|`PUT`|Chỉnh sửa liên kết trong topic|
 |[`/admin/topic-link/{link-id}`](docs/admin_ui.md#xoá-liên-kết-trong-topic)|`DELETE`|Xoá liên kết trong topic|
@@ -66,7 +67,8 @@ Bấm vào từng Route để xem chi tiết.
 |[`/admin/post/{id}`](docs/admin_ui.md#chi-tiết-bài-viết)|`GET`|Chi tiết bài viết|
 |[`/admin/post/{id}`](docs/admin_ui.md#xoá-bài-viết)|`DELETE`|Xoá bài viết|
 |[`/admin/post/{id}`](docs/admin_ui.md#chỉnh-sửa-bài-viết)|`PUT`|Chỉnh sửa bài viết|
-|[`/admin/post/search-topic`](docs/admin_ui.md#tìm-kiếm-topic-cho-bài-viết)|`GET`|Tìm kiếm topic cho bài viết|
+|[`/admin/search/topics`](docs/admin_ui.md#tìm-kiếm-topic)|`GET`|Tìm kiếm topic|
+|[`/admin/search/posts`](docs/admin_ui.md#tìm-kiếm-bài-viết)|`GET`|Tìm kiếm bài viết|
 |[`/admin/post-comment/{cmt-id}`](docs/admin_ui.md#thay-đổi-trạng-thái-bình-luận-bài-viết)|`PUT`|Thay đổi trạng thái bình luận trong bài viết|
 |[`/admin/flagged-comments`](docs/admin_ui.md#danh-sách-bình-luận-bị-gắn-cờ)|`GET`|Danh sách bình luận bị gắn cờ|
 |[`/admin/flagged-moderation`](docs/admin_ui.md#xử-lý-bình-luận)|`PUT`|Xử lý bình luận bị gắn cờ|

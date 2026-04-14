@@ -112,6 +112,7 @@
 
 ---
 
+
 #### Tạo topic mới
 `/admin/topics`
 - Request method: `POST`
@@ -327,6 +328,71 @@
 
 ---
 
+#### Danh sách bài viết trong topic
+`/admin/topic/{id}/posts`
+- Request method: `GET`
+- Hiển thị danh sách các bài viết trong topic phục vụ cho việc quản lý
+- Lưu ý cho frontend:
+    - Sau khi sửa đổi/thêm mới tài nguyên, cần update lại danh sách bằng cách gọi lại đến API
+- Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
+- Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
+
+- Ví dụ response:
+##### Thành công (mã 200):
+
+```json
+{
+    "status": "success",
+    "data": {
+        "count": 2,
+        "posts": [
+            {
+                "id": "postid1",
+                "slug": "/duong-dan-den-bai-viet-1",
+                "title": "Tiêu đề bài viết 1",
+                "subtitle": "Tóm tắt bài viết 1",
+                "cover": "http://example.com/img/topic1.jpg",
+                "like_count": 36,
+                "comments_count": 18,
+                "status": "published",
+                "created_at": "2026-04-14T06:50:59+07:00",
+                "updated_at": "2026-04-14T06:50:59+07:00",
+                "published_at": "2026-04-14T06:50:59+07:00"
+            },
+            {
+                "id": "postid2",
+                "slug": "/duong-dan-den-bai-viet-2",
+                "title": "Tiêu đề bài viết 2",
+                "subtitle": "Tóm tắt bài viết 2",
+                "cover": "http://example.com/img/topic2.jpg",
+                "like_count": 0,
+                "comments_count": 0,
+                "status": "draft",
+                "created_at": "2026-04-14T06:50:59+07:00",
+                "updated_at": "2026-04-14T06:50:59+07:00"
+            }
+        ]
+    }
+}
+```
+
+##### Lỗi xác thực (mã 401):
+```json
+{
+    "status": "error",
+    "msg": "Lỗi xác thực"
+}
+```
+
+##### Lỗi (mã 5xx):
+```json
+{
+    "status": "error",
+    "msg": "[thông báo lỗi]"
+}
+```
+
+---
 
 #### Thêm liên kết trong topic
 `/admin/topic/{id}/add-link`
@@ -550,7 +616,10 @@
             "cover": "http://example.com/img/topic1.jpg",
             "like_count": 36,
             "comments_count": 18,
-            "timestamp": "2026-04-14T06:50:59+07:00"
+            "status": "published",
+            "created_at": "2026-04-14T06:50:59+07:00",
+            "updated_at": "2026-04-14T06:50:59+07:00",
+            "published_at": "2026-04-14T06:50:59+07:00"
         },
         {
             "id": "postid2",
@@ -558,9 +627,11 @@
             "title": "Tiêu đề bài viết 2",
             "subtitle": "Tóm tắt bài viết 2",
             "cover": "http://example.com/img/topic2.jpg",
-            "like_count": 36,
-            "comments_count": 18,
-            "timestamp": "2026-04-14T06:50:59+07:00"
+            "like_count": 0,
+            "comments_count": 0,
+            "status": "draft",
+            "created_at": "2026-04-14T06:50:59+07:00",
+            "updated_at": "2026-04-14T06:50:59+07:00"
         }
     ]
 }
@@ -782,8 +853,8 @@
 ---
 
 
-#### Tìm kiếm topic cho bài viết
-`/admin/post/search-topic?keyword={keyword}`
+#### Tìm kiếm topic
+`/admin/search/topics?keyword={keyword}`
 - Request method: `GET`
 - Nhập vào từ khoá tìm kiếm
 - Trả về danh sách các topic liên quan
@@ -800,7 +871,28 @@
 
 ```json
 {
-    "status": "success"
+    "status": "success",
+    "data": {
+        "count": 2, // số lượng kết quả topic
+        "result": [
+            {
+                "id": "topicid1",
+                "slug": "/duong-dan-den-topic-1",
+                "title": "Tiêu đề topic 1",
+                "description": "Mô tả topic 1",
+                "cover": "http://example.com/img/topic1.jpg",
+                "posts_count": 100,
+            },
+            {
+                "id": "topicid2",
+                "slug": "/duong-dan-den-topic-2",
+                "title": "Tiêu đề topic 2",
+                "description": "Mô tả topic 2",
+                "cover": "http://example.com/img/topic2.jpg",
+                "posts_count": 100,
+            }
+        ], // danh sách kết quả topic
+    }
 }
 ```
 
@@ -822,20 +914,46 @@
 
 ---
 
-
-`/admin/topic-link/{link-id}`
-- Request method: `DELETE`
-- Chỉnh sửa thông tin của liên kết có ID `link-id` trong topic
+#### Tìm kiếm bài viết
+`/admin/search/posts?keyword={keyword}`
+- Request method: `GET`
+- Nhập vào từ khoá tìm kiếm
+- Trả về danh sách các topic liên quan
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
-- Trường hợp `link-id` không tồn tại trên database, trả về thông báo **Không tìm thấy**, mã **404**
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`keyword`|Từ khoá tìm kiếm|
 
 - Ví dụ response:
 ##### Thành công (mã 200):
 
 ```json
 {
-    "status": "success"
+    "status": "success",
+    "data": {
+        "count": 2, // số lượng kết quả bài viết
+        "result": [
+            {
+                "id": "postid1",
+                "slug": "/duong-dan-den-bai-viet-1",
+                "title": "Tiêu đề bài viết 1",
+                "description": "Mô tả bài viết 1",
+                "cover": "http://example.com/img/cover1.jpg",
+                "created_at": "2026-04-14T07:00:00+07:00"
+            },
+            {
+                "id": "postid2",
+                "slug": "/duong-dan-den-bai-viet-2",
+                "title": "Tiêu đề bài viết 2",
+                "description": "Mô tả bài viết 2",
+                "cover": "http://example.com/img/cover2.jpg",
+                "created_at": "2026-04-14T07:00:00+07:00"
+            }
+        ]
+    }
 }
 ```
 
@@ -844,14 +962,6 @@
 {
     "status": "error",
     "msg": "Lỗi xác thực"
-}
-```
-
-##### Không tìm thấy (mã 404):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận không tồn tại"
 }
 ```
 
@@ -864,7 +974,6 @@
 ```
 
 ---
-
 
 #### Thay đổi trạng thái bình luận bài viết
 `/admin/post-comment/{cmt-id}`

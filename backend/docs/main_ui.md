@@ -515,7 +515,7 @@
 
 |Key|Value|Ghi chú|
 |:--|:----|------|
-|`username`|Tên người dùng||
+|`cmt_id`|ID của bình luận||
 |`content`|Nội dung bình luận||
 |`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
 |`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
@@ -523,7 +523,7 @@
 - Ví dụ request body:
 ```json
 {
-    "username": "username1",
+    "cmt_id": "uuid1",
     "content": "Nội dung bình luận 1",
     "rating": 3,
     "img_url": "http://example.com/upload/img1.jpg" // có thể null
@@ -582,7 +582,7 @@
 ---
 
 #### Xoá bình luận khỏi topic
-`/topic/{id}/comment?id={cmt-id}`
+`/topic/{id}/comment/{cmt-id}`
 - Request method: `DELETE`
 - Xử lý việc xoá bình luận với ID `cmt-id` khỏi topic `id`
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
@@ -934,7 +934,7 @@
 
 |Key|Value|Ghi chú|
 |:--|:----|------|
-|`username`|Tên người dùng||
+|`cmt_id`|ID của bình luận||
 |`content`|Nội dung bình luận||
 |`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
 |`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
@@ -942,7 +942,7 @@
 - Ví dụ request body:
 ```json
 {
-    "username": "username1",
+    "cmt_id": "uuid1",
     "content": "Nội dung bình luận 1",
     "rating": 3,
     "img_url": "http://example.com/upload/img1.jpg" // có thể null
@@ -1001,7 +1001,7 @@
 ---
 
 #### Xoá bình luận khỏi bài viết
-`/post/{id}/comment?id={cmt-id}`
+`/post/{id}/comment/{cmt-id}`
 - Request method: `DELETE`
 - Xử lý việc xoá bình luận với ID `cmt-id` khỏi bài viết `id`
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
@@ -1203,6 +1203,7 @@
 - Request method: `GET`
 - Đọc dữ liệu xác thực trong cookie, từ đó trả về thông tin người dùng cho frontend hiển thị
 - Trường hợp không đăng nhập, trả về thông báo **Không đăng nhập**, mã **200**
+- Trường hợp thông tin xác thực không hợp lệ, trả về thông báo **Lỗi xác thực**, mã **401**. Frontend xử lý trên giao diện coi như không đăng nhập.
 - Ví dụ response:
 
 ##### Thành công (mã 200):
@@ -1220,6 +1221,14 @@
 ```json
 {
     "status": "success"
+}
+```
+
+##### Lỗi xác thực (mã 401):
+```json
+{
+    "status": "error",
+    "msg": "Lỗi xác thực"
 }
 ```
 
