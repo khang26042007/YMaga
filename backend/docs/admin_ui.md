@@ -538,7 +538,17 @@
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
 - Trường hợp `cmt-id` không tồn tại trên database, trả về thông báo **Không tìm thấy**, mã **404**
+- Yêu cầu request body:
 
+|Key|Value|
+|:--|:----|
+|`status`|Trạng thái|
+- Ví dụ request body:
+```json
+{
+    "status": "review"
+}
+```
 - Ví dụ response:
 ##### Thành công (mã 200):
 
@@ -647,7 +657,7 @@
 - Yêu cầu request body:
 
 |Key|Value|Ghi chú|
-|:--|:----|
+|:--|:----|:----|
 |`title`|Tiêu đề|
 |`subtitle`|Mô tả|
 |`body`|Nội dung|Dạng rich-text (HTML)|
@@ -788,7 +798,7 @@
 
 
 #### Chỉnh sửa bài viết
-`/admin/topic/{id}`
+`/admin/post/{id}`
 - Request method: `PUT` 
 - Chỉnh sửa thông tin bài viết theo `id`
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
@@ -972,6 +982,17 @@
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
 - Trường hợp `cmt-id` không tồn tại trên database, trả về thông báo **Không tìm thấy**, mã **404**
+- Yêu cầu request body:
+
+|Key|Value|
+|:--|:----|
+|`status`|Trạng thái|
+- Ví dụ request body:
+```json
+{
+    "status": "review"
+}
+```
 
 - Ví dụ response:
 ##### Thành công (mã 200):
@@ -1085,7 +1106,7 @@
 - Yêu cầu request body:
 
 |Key|Value|Ghi chú|
-|:--|:----|
+|:--|:----|:----|
 |`cmt_id`|ID của bình luận|
 |`type`|Loại nội dung|`topic` hoặc `post`|
 |`status`|Trạng thái cần thay đổi|`allow` hoặc `block`|
