@@ -433,7 +433,6 @@
 
 |Key|Value|Ghi chú|
 |:--|:----|------|
-|`username`|Tên người dùng||
 |`content`|Nội dung bình luận||
 |`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
 |`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
@@ -441,7 +440,6 @@
 - Ví dụ request body:
 ```json
 {
-    "username": "username1",
     "content": "Nội dung bình luận 1",
     "rating": 3,
     "img_url": "http://example.com/upload/img1.jpg" // có thể null
@@ -852,7 +850,6 @@
 
 |Key|Value|Ghi chú|
 |:--|:----|------|
-|`username`|Tên người dùng||
 |`content`|Nội dung bình luận||
 |`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
 |`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
@@ -860,7 +857,6 @@
 - Ví dụ request body:
 ```json
 {
-    "username": "username1",
     "content": "Nội dung bình luận 1",
     "rating": 3,
     "img_url": "http://example.com/upload/img1.jpg"
