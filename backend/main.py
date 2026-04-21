@@ -9,7 +9,7 @@ from modules.user.controller import router as user_router
 app = FastAPI()
 app.add_exception_handler(NotFoundError, not_found_handler)
 app.add_exception_handler(AuthError, unauthorized_handler)
-app.add_exception_handler(TokenError, unauthorized_token_handler)
+app.add_exception_handler(UserVerifyError, user_verify_handler)
 app.add_exception_handler(InvalidContentError, invalid_content_handler)
 app.add_exception_handler(ForbiddenError, forbidden_handler)
 app.add_exception_handler(ConflictError, conflict_handler)

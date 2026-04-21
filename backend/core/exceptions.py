@@ -14,7 +14,7 @@ class AuthError(Exception):
     def __init__(self,msg):
         self.msg = msg
 
-class TokenError(Exception):
+class UserVerifyError(Exception):
     def __init__(self,msg):
         self.msg = msg
 
@@ -42,7 +42,7 @@ def invalid_content_handler(request, exc: InvalidContentError):
         content=error(exc.msg)
     )
 
-def unauthorized_token_handler(request, exc: TokenError):
+def user_verify_handler(request, exc: UserVerifyError):
     res = JSONResponse(
         status_code=401,
         content=error(exc.msg)
