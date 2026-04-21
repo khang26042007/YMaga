@@ -87,7 +87,7 @@ class UserService:
 
       data = db_query(sql, (verify["user"],))
       if not data:
-         raise TokenError("Lỗi xác thực")
+         raise UserVerifyError("Lỗi xác thực")
       
       last_changed_pwd = int(
          datetime.fromisoformat(
@@ -96,7 +96,7 @@ class UserService:
       )
       token_issued = verify["iat"]
       if last_changed_pwd > token_issued:
-         raise TokenError("Phiên đăng nhập không hợp lệ hoặc đã hết hạn")
+         raise UserVerifyError("Phiên đăng nhập không hợp lệ hoặc đã hết hạn")
       
       return success({
          "username": data[0]["username"],
