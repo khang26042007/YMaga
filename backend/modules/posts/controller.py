@@ -37,3 +37,9 @@ async def favorite_status(id, req: Request):
 async def update_favorite(id, req: Request):
     token = req.cookies.get("access-token")
     return PostService.update_favorite(id, token)
+
+@router.post("/report-comment")
+async def comment_reports(req: Request):
+    payload = await req.json()
+    token = req.cookies.get("access-token")
+    return PostService.comment_reports(payload, token)

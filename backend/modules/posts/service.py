@@ -1,6 +1,7 @@
 from core.dependencies import *
 from core.exceptions import *
 from shared.response import *
+from shared.validator import *
 
 class PostService:
    
@@ -14,10 +15,11 @@ class PostService:
          ar.body,
          ar.cover_url AS cover,
          ar.tags,
-         ar.updated_at AS timestamp,
+         ar.published_at AS timestamp,
 
          json_build_object(
             'topic_id', t.topic_id,
+            'slug', t.slug,
             'name', t.name,
             'description', t.description,
             'cover', t.cover_url
@@ -25,9 +27,13 @@ class PostService:
 
          FROM articles ar
          JOIN topics t ON t.topic_id = ar.topic_id
+         WHERE ar.status = 'published'
       """
       data = db_query(sql, (id,))
-      return success(data[0])
+      if data:
+         return success(data[0])
+      else:
+         raise NotFoundError("Bài viết không tồn tại")
    
    def get_comments(id):
       sql = """
@@ -40,23 +46,29 @@ class PostService:
          cmt.updated_at AS timestamp,
          u.username, u.display_name
       FROM article_comments cmt
-      JOIN articles ar ON cmt.article_id = ar.article_id
+      JOIN articles ar 
+         ON cmt.article_id = ar.article_id 
+         AND ar.status = 'published'
       JOIN users u ON cmt.username = u.username
       WHERE cmt.article_id = %s
       ORDER BY cmt.updated_at DESC
       """
       data = db_query(sql, (id,))
-      rating_sum = [item["rating"] if "rating" in item else 0 for item in data]
-      avg_rating = round(sum(rating_sum) / len(data), 1) if len(data) else 0
-      return success({
-         "count": len(data),
-         "avg_rating": avg_rating,
-         "comments": data
-      })
+   
+      if data:
+         rating_sum = [item["rating"] if "rating" in item else 0 for item in data]
+         avg_rating = round(sum(rating_sum) / len(data), 1) if len(data) else 0
+         return success({
+            "count": len(data),
+            "avg_rating": avg_rating,
+            "comments": data
+         })
+      else:
+         raise NotFoundError("Bài viết không tồn tại")
    
    def post_comment(id, payload, token):
-      if "content" not in payload:
-         raise InvalidCommentError
+      if not validate_comment(payload):
+         raise InvalidContentError
 
       sql = """
       INSERT INTO article_comments
@@ -213,3 +225,29 @@ class PostService:
       )
 
       return success(data[0])
+   
+   def comment_reports(payload, token):
+      if not validate_comment_report(payload):
+         raise InvalidContentError
+      try:
+         verify = get_current_user(token)
+      except:
+         raise AuthError("Lỗi xác thực")
+
+      sql = """
+      INSERT INTO article_comments_report
+         (cmt_id, reason, username)
+      VALUES
+         (%s, %s, %s)
+      ON CONFLICT (cmt_id, username) DO NOTHING
+      RETURNING id
+      """
+
+      id = payload["comment_id"]
+      reason = payload["reason"]
+
+      try:
+         db_query(sql, (id, reason, verify["user"]))
+         return success()
+      except:
+         raise NotFoundError("Bình luận không tồn tại")

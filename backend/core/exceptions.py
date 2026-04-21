@@ -1,8 +1,10 @@
 from fastapi.responses import JSONResponse
 from shared.response import pending, error
+from shared.cookies import clear_cookies
 
-class InvalidCommentError(Exception):
-    pass
+class InvalidContentError(Exception):
+    def __init__(self,msg="Thiếu tham số"):
+        self.msg = msg
 
 class PendingModerationError(Exception):
     def __init__(self,msg):
@@ -12,7 +14,15 @@ class AuthError(Exception):
     def __init__(self,msg):
         self.msg = msg
 
+class TokenError(Exception):
+    def __init__(self,msg):
+        self.msg = msg
+
 class ForbiddenError(Exception):
+    def __init__(self,msg):
+        self.msg = msg
+
+class ConflictError(Exception):
     def __init__(self,msg):
         self.msg = msg
 
@@ -26,11 +36,19 @@ def pending_handler(request, exc: PendingModerationError):
         content=pending(exc.msg)
     )
 
-def invalid_cmt_handler(request, exc: InvalidCommentError):
+def invalid_content_handler(request, exc: InvalidContentError):
     return JSONResponse(
         status_code=400,
-        content=error("Bình luận không hợp lệ")
+        content=error(exc.msg)
     )
+
+def unauthorized_token_handler(request, exc: TokenError):
+    res = JSONResponse(
+        status_code=401,
+        content=error(exc.msg)
+    )
+    clear_cookies(res)
+    return res
 
 def unauthorized_handler(request, exc: AuthError):
     return JSONResponse(
@@ -47,5 +65,11 @@ def forbidden_handler(request, exc: ForbiddenError):
 def not_found_handler(request, exc: NotFoundError):
     return JSONResponse(
         status_code=404,
+        content=error(exc.msg)
+    )
+
+def conflict_handler(request, exc: ConflictError):
+    return JSONResponse(
+        status_code=409,
         content=error(exc.msg)
     )

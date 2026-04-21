@@ -2,11 +2,11 @@ from dotenv import load_dotenv
 import jwt
 import bcrypt
 import os
-import datetime
+from datetime import datetime
 
 load_dotenv()
 
-def create_jwt(user: str, expire_min: int):
+def create_jwt(user: str, iat: datetime):
     """
     Tạo JWT từ object user.
     Object user bao gồm: 
@@ -16,8 +16,8 @@ def create_jwt(user: str, expire_min: int):
     return jwt.encode(
         {
             "user": user,
-            "exp": datetime.datetime.now()
-                + datetime.timedelta(minutes=expire_min)
+            "iat": int(iat.timestamp()),
+            "time": str(datetime.now())
         },
         os.getenv("JWT_SECRET"),
         algorithm="HS256"
