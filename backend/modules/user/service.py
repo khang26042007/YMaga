@@ -224,7 +224,8 @@ class UserService:
             ar.slug,
             ar.title,
             ar.cover_url AS cover,
-            ar.published_at AS timestamp
+            ar.published_at,
+            li.liked_at
          FROM liked_article li
          JOIN articles ar ON ar.article_id = li.article_id
          WHERE li.username = %s
@@ -250,7 +251,8 @@ class UserService:
             ar.slug,
             ar.name,
             ar.description,
-            ar.cover_url AS cover
+            ar.cover_url AS cover,
+            li.liked_at
          FROM liked_topic li
          JOIN topics ar ON ar.topic_id = li.topic_id
          WHERE li.username = %s
