@@ -108,7 +108,7 @@ class PostService:
       )
 
       if res["status"] == "ok":
-         data = {
+         moderation_response = {
             "cmt_id": data[0]["comment_id"],
             "text_score": res["text_result"]["score"],
             "text_action": res["text_result"]["action"],
@@ -127,8 +127,8 @@ class PostService:
             "image_violence_threshold_review": res["image_branches"]["action_violence"]["threshold_review"],
             "image_violence_threshold_block": res["image_branches"]["action_violence"]["threshold_block"]
          }
-         cols = data.keys()
-         vals = data.values()
+         cols = moderation_response.keys()
+         vals = moderation_response.values()
          db_query(
             f"""
             INSERT INTO articles_moderation ({', '.join(cols)})
@@ -189,7 +189,7 @@ class PostService:
       
       try:
          if res["status"] == "ok":
-            data = {
+            moderation_response = {
                "cmt_id": res["comment_id"],
                "text_score": res["text_result"]["score"],
                "text_action": res["text_result"]["action"],
@@ -208,8 +208,8 @@ class PostService:
                "image_violence_threshold_review": res["image_branches"]["action_violence"]["threshold_review"],
                "image_violence_threshold_block": res["image_branches"]["action_violence"]["threshold_block"]
             }
-            cols = data.keys()
-            vals = data.values()
+            cols = moderation_response.keys()
+            vals = moderation_response.values()
 
             sql = f"""
             UPDATE articles_moderation
