@@ -23,7 +23,7 @@ Bấm vào từng Route để xem chi tiết.
 |[`/topic/{id}/favorite`](docs/main_ui.md#trạng-thái-ưa-thích-topic)|`GET`|Hiển thị trạng thái ưa thích của Topic|
 |[`/topic/{id}/update-favorite`](docs/main_ui.md#cập-nhật-trạng-thái-ưa-thích-topic)|`POST`|Đánh dấu ưa thích/bỏ ưa thích Topic|
 |[`/topic/{id}/ratings`](docs/main_ui.md#hiển-thị-thông-tin-đánh-giá-topic)|`GET`|Hiển thị thông tin đánh giá Topic|
-|[`/topic/{id}/rating`](docs/main_ui.md#hiển-thị-thông-tin-đánh-giá-topic)|`POST`|Đánh giá/thay đổi đánh giá Topic|
+|[`/topic/{id}/rating`](docs/main_ui.md#đánh-giá-topic)|`POST`|Đánh giá/thay đổi đánh giá Topic|
 |[`/post/{id}`](docs/main_ui.md#bài-viết)|`GET`|Hiển thị nội dung trang bài viết|
 |[`/post/{id}/favorite`](docs/main_ui.md#trạng-thái-ưa-thích-bài-viết)|`GET`|Hiển thị trạng thái ưa thích của bài viết|
 |[`/post/{id}/update-favorite`](docs/main_ui.md#cập-nhật-trạng-thái-ưa-thích-bài-viết)|`POST`|Đánh dấu ưa thích/bỏ ưa thích bài viết|

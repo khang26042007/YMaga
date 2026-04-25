@@ -371,7 +371,7 @@
 
 ---
 
-#### Đăng tải bình luận lên topic
+#### Đánh giá topic
 `/topic/{id}/rating`
 - Request method: `POST`
 - Xử lý tác vụ đánh giá topic của người dùng
