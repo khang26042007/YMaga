@@ -30,6 +30,10 @@ class NotFoundError(Exception):
     def __init__(self,msg):
         self.msg = msg
 
+class FileNotSupportError(Exception):
+    def __init__(self,msg):
+        self.msg = msg
+
 def pending_handler(request, exc: PendingModerationError):
     return JSONResponse(
         status_code=202,
@@ -69,6 +73,12 @@ def not_found_handler(request, exc: NotFoundError):
     )
 
 def conflict_handler(request, exc: ConflictError):
+    return JSONResponse(
+        status_code=409,
+        content=error(exc.msg)
+    )
+
+def file_error_handler(request, exc: ConflictError):
     return JSONResponse(
         status_code=409,
         content=error(exc.msg)

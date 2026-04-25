@@ -11,13 +11,13 @@ def create_jwt(user: str, iat: datetime):
     Tạo JWT từ object user.
     Object user bao gồm: 
         `username`: tên người dùng
-        `display_name`: tên hiển thị
+        `role`: vai trò
     """
     return jwt.encode(
         {
             "user": user,
             "iat": int(iat.timestamp()),
-            "time": str(datetime.now())
+            "time": int(datetime.now().timestamp())
         },
         os.getenv("JWT_SECRET"),
         algorithm="HS256"
@@ -28,7 +28,7 @@ def verify_jwt(token: str):
     Xác thực JWT.
     Trả về payload là thông tin user bao gồm: 
         `username`: tên người dùng
-        `display_name`: tên hiển thị
+        `role`: vai trò
     """
     try:
         return jwt.decode(

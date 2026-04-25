@@ -63,7 +63,6 @@ class UserService:
       (username, password, display_name, role)
       VALUES (%s, %s, %s, 'user')
       ON CONFLICT (username) DO NOTHING
-      RETURNING last_changed_pwd
       """
 
       try:
@@ -171,3 +170,95 @@ class UserService:
       set_cookies(res, cookies, expired_time)
       
       return success()
+   
+   def user_edit(res: Response, payload, cookies):
+      try:
+         token = cookies.get("access-token")
+         verify = get_current_user(token)
+      except:
+         raise AuthError("Lỗi xác thực")
+
+      new_display_name = payload["display_name"] if "display_name" in payload else None
+      new_username = payload["username"] if "username" in payload else None
+
+      try:
+         db_query(
+            """
+            UPDATE users
+            SET 
+               username = COALESCE(%s, username),
+               display_name = COALESCE(%s, display_name)
+            WHERE username = %s
+            """, 
+            (new_username, new_display_name, verify["user"],),
+            fetch=False
+         )
+      except:
+         raise ConflictError("Tên người dùng đã tồn tại")
+      
+      remember = cookies.get("remember")
+      old_payload = verify_jwt(token)
+      issued = datetime.fromtimestamp(old_payload["iat"])
+      cookies = {
+         "access-token": create_jwt(new_username, issued),
+         "remember": remember
+      }
+      if remember == "true":
+         expired_time = 10*365*24*60*60
+      else:
+         expired_time = None
+      set_cookies(res, cookies, expired_time)
+      
+      return success()
+   
+   def liked_posts(token):
+      try:
+         verify = get_current_user(token)
+      except:
+         raise AuthError("Lỗi xác thực")
+
+      data = db_query(
+         """
+         SELECT 
+            ar.article_id AS id, 
+            ar.slug,
+            ar.title,
+            ar.cover_url AS cover,
+            ar.published_at AS timestamp
+         FROM liked_article li
+         JOIN articles ar ON ar.article_id = li.article_id
+         WHERE li.username = %s
+         """, 
+         (verify["user"],)
+      )
+      
+      return success({
+         "count": len(data),
+         "posts": data
+      })
+   
+   def liked_topics(token):
+      try:
+         verify = get_current_user(token)
+      except:
+         raise AuthError("Lỗi xác thực")
+
+      data = db_query(
+         """
+         SELECT 
+            ar.topic_id AS id, 
+            ar.slug,
+            ar.name,
+            ar.description,
+            ar.cover_url AS cover
+         FROM liked_topic li
+         JOIN topics ar ON ar.topic_id = li.topic_id
+         WHERE li.username = %s
+         """, 
+         (verify["user"],)
+      )
+      
+      return success({
+         "count": len(data),
+         "posts": data
+      })

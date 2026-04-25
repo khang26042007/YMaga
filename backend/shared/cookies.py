@@ -1,6 +1,6 @@
 from fastapi import Response
 
-def set_cookies(res: Response, payload: dict, exp: int):
+def set_cookies(res: Response, payload: dict, exp: int = None):
     for (key, value) in payload.items():
         res.set_cookie(
             key=key,
@@ -19,3 +19,10 @@ def clear_cookies(res: Response):
             path="/",
             domain=None
         )
+
+def clear_admin_cookies(res: Response):
+    res.delete_cookie(
+        key="admin-access-token",
+        path="/",
+        domain=None
+    )

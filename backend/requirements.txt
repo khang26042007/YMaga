@@ -3,3 +3,4 @@ psycopg2
 pyjwt
 bcrypt
 python-slugify
+supabase

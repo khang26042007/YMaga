@@ -27,3 +27,19 @@ async def password_change(req: Request, res: Response):
     payload = await req.json()
     cookies = req.cookies
     return UserService.password_change_service(res, payload, cookies)
+
+@router.post("/edit")
+async def user_edit(req: Request, res: Response):
+    payload = await req.json()
+    cookies = req.cookies
+    return UserService.user_edit(res, payload, cookies)
+
+@router.get("/liked-topics")
+async def liked_topics(req: Request):
+    token = req.cookies.get("access-token")
+    return UserService.liked_topics(token)
+
+@router.get("/liked-posts")
+async def liked_posts(req: Request):
+    token = req.cookies.get("access-token")
+    return UserService.liked_posts(token)

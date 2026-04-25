@@ -22,10 +22,10 @@ class TopicService:
 
          (
             SELECT json_agg(
-                  json_build_object(
-                     'title', li.title,
-                     'url', li.url
-                  )
+               json_build_object(
+                  'title', li.title,
+                  'url', li.url
+               )
             )
             FROM topic_links li
             WHERE li.topic_id = t.topic_id
@@ -39,29 +39,26 @@ class TopicService:
    
    def get_posts(id):
       sql = """
-      SELECT 
-         (
-            SELECT json_agg(
-                  json_build_object(
-                     'id', ar.article_id,
-                     'slug', ar.slug,
-                     'title', ar.title,
-                     'subtitle', ar.subtitle,
-                     'cover', ar.cover_url,
-                     'timestamp', ar.published_at,
-                     'like_count', (
-                        SELECT COUNT(*)
-                        FROM liked_article la
-                        WHERE la.article_id = ar.article_id
-                     )
-                  )
-            )
-            FROM articles ar
-            WHERE ar.topic_id = t.topic_id 
-               AND ar.status = 'published'
-         ) AS posts
-      FROM topics t
-      WHERE t.topic_id = %s;
+      SELECT
+         ar.article_id   AS id,
+         ar.slug,
+         ar.title,
+         ar.subtitle,
+         ar.cover_url    AS cover,
+         ar.published_at AS "timestamp",
+         COUNT(la.article_id) AS like_count
+      FROM articles ar
+      LEFT JOIN liked_article la
+         ON la.article_id = ar.article_id
+      WHERE ar.topic_id = %s
+      AND ar.status = 'published'
+      GROUP BY
+         ar.article_id,
+         ar.slug,
+         ar.title,
+         ar.subtitle,
+         ar.cover_url,
+         ar.published_at;
       """
       data = db_query(sql, (id,))
       return success(data[0])
@@ -70,35 +67,22 @@ class TopicService:
       verify = optional_user(token)
       if verify:
          sql = """
-         SELECT 
-            (
-               SELECT COUNT(*)
-               FROM topic_ratings ar
-               WHERE ar.topic_id = r.topic_id
-            ) AS count,
-            (
-               SELECT AVG(rating)
-               FROM topic_ratings ar
-               WHERE ar.topic_id = r.topic_id
-            ) AS avg_rating,
-         r.rating AS your_rating
-         FROM topic_ratings r
-         WHERE r.topic_id = %s AND r.username = %s
+         SELECT
+            COUNT(*) OVER ()        AS count,
+            AVG(rating) OVER ()     AS avg_rating,
+            rating                  AS your_rating
+         FROM topic_ratings
+         WHERE topic_id = %s
+         AND username = %s;
          """
          data = db_query(sql, (id, verify["user"]))
       else:
          sql = """
-         SELECT 
-            (
-               SELECT COUNT(*)
-               FROM topic_ratings ar
-               WHERE ar.topic_id = %s
-            ) AS count,
-            (
-               SELECT COALESCE(AVG(rating), 0)
-               FROM topic_ratings ar
-               WHERE ar.topic_id = %s
-            ) AS avg_rating
+         SELECT
+            COUNT(*) AS count,
+            COALESCE(AVG(rating), 0) AS avg_rating
+         FROM topic_ratings
+         WHERE topic_id = %s;
          """
       data = db_query(sql, (id, id))
       return success(data[0])
