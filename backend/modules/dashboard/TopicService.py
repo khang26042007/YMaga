@@ -66,12 +66,12 @@ class TopicService:
          (%s, %s, %s, %s)
       """
 
-      slug = slugify(payload["title"])
-      title = payload["title"]
+      slug = slugify(payload["name"])
+      name = payload["name"]
       description = payload["description"]
       cover = payload["cover"]
 
-      db_query(sql, (slug, title, description, cover), fetch=False)
+      db_query(sql, (slug, name, description, cover), fetch=False)
       return success()
 
    def get_topic_info(id, token):
@@ -137,12 +137,12 @@ class TopicService:
       """
 
       slug = payload["slug"] if "slug" in payload else None
-      title = payload["title"] if "title" in payload else None
+      name = payload["name"] if "name" in payload else None
       description = payload["description"] if "description" in payload else None
       cover_url = payload["cover_url"] if "cover_url" in payload else None
  
       try:
-         db_query(sql, (slug, title, description, cover_url, id), fetch=False)
+         db_query(sql, (slug, name, description, cover_url, id), fetch=False)
          return success()
       except UniqueViolation:
          raise InvalidContentError("Slug đã được sử dụng, vui lòng dùng slug khác")

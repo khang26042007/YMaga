@@ -84,12 +84,6 @@
 
 ---
 
-#### Bài viết gợi ý
-
-*(phát triển ở giai đoạn sau)*
-
----
-
 #### Tìm kiếm
 `/search/query?keyword={keyword}`
 - Request method: `GET`
@@ -114,7 +108,7 @@
                 {
                     "id": "topicid1",
                     "slug": "/duong-dan-den-topic-1",
-                    "title": "Tiêu đề topic 1",
+                    "name": "Tiêu đề topic 1",
                     "description": "Mô tả topic 1",
                     "cover": "http://example.com/img/topic1.jpg",
                     "posts_count": 100,
@@ -122,7 +116,7 @@
                 {
                     "id": "topicid2",
                     "slug": "/duong-dan-den-topic-2",
-                    "title": "Tiêu đề topic 2",
+                    "name": "Tiêu đề topic 2",
                     "description": "Mô tả topic 2",
                     "cover": "http://example.com/img/topic2.jpg",
                     "posts_count": 100,
@@ -164,35 +158,6 @@
 
 ---
 
-#### Từ khoá hot
-`/search/hot-keyword`
-- Request method: `GET`
-- Trả về danh sách các từ khoá hot
-- Ví dụ response:
-
-##### Thành công (mã 200):
-```json
-{
-    "status": "success",
-    "data": {
-        "keywords": [
-            "từ khoá 1",
-            "từ khoá"
-        ]
-    }
-}
-```
-
-##### Lỗi (mã 5xx):
-```json
-{
-    "status": "error",
-    "msg": "[thông báo lỗi]"
-}
-```
-
----
-
 #### Topic
 `/topic/{id}`
 - Request method: `GET`
@@ -206,7 +171,7 @@
     "data": {
         "id": "topicid1",
         "slug": "/duong-dan-den-topic-1",
-        "title": "Tiêu đề topic 1",
+        "name": "Tiêu đề topic 1",
         "description": "Mô tả topic 1",
         "cover": "http://example.com/img/topic1.jpg",
         "posts_count": 100,
@@ -234,7 +199,7 @@
 
 ---
 
-#### Dach sách bài viết trong topic
+#### Danh sách bài viết trong topic
 `/topic/{id}/posts`
 - Request method: `GET`
 - Trả về thông tin topic theo `id`
@@ -252,7 +217,8 @@
                 "title": "Tiêu đề bài viết 1",
                 "subtitle": "Tóm tắt bài viết 1",
                 "cover": "http://example.com/img/cover1.jpg",
-                "timestamp": "2026-04-12T00:00:00+07:00"
+                "timestamp": "2026-04-12T00:00:00+07:00",
+                "like_count": 36
             }, 
             {
                 "id": "postid2",
@@ -260,7 +226,8 @@
                 "title": "Tiêu đề bài viết 2",
                 "subtitle": "Tóm tắt bài viết 2",
                 "cover": "http://example.com/img/cover2.jpg",
-                "timestamp": "2026-04-13T00:00:00+07:00"
+                "timestamp": "2026-04-13T00:00:00+07:00",
+                "like_count": 18
             }
         ]
     }
@@ -362,14 +329,13 @@
 
 ---
 
-#### Hiển thị bình luận trong topic
-`/topic/{id}/comments`
+#### Hiển thị thông tin đánh giá topic
+`/topic/{id}/ratings`
 - Request method: `GET`
 - Trả về: 
-    - số lượng bình luận
+    - số lượng đánh giá
     - điểm đánh giá trung bình
-    - danh sách bình luận trong topic
-- Các bình luận vi phạm sẽ bị giữ lại phía admin, không được hiển thị
+    - số sao đánh giá của người dùng nếu đăng nhập
 - Ví dụ response:
 
 ##### Thành công (mã 200):
@@ -379,28 +345,18 @@
     "data": {
         "count": 2,
         "avg_rating": 3.5,
-        "comments": [
-            {
-                "comment_id": "uuid1",
-                "user": "username1",
-                "display_name": "Nguyen Van A",
-                "edited": false, // bình luận chưa được chỉnh sửa
-                "content": "Nội dung bình luận 1",
-                "rating": 3,
-                "img_url": "http://example.com/img/cmt1.jpg", // có đính kèm ảnh
-                "timestamp": "2026-04-12T00:00:00+07:00"
-            },
-            {
-                "comment_id": "uuid2",
-                "user": "username2",
-                "display_name": "Tran Van B",
-                "edited": true, // bình luận đã được chỉnh sửa
-                "content": "Nội dung bình luận 2 đã được chỉnh sửa",
-                "rating": 4,
-                "img_url": null, // không đính kèm ảnh
-                "timestamp": "2026-04-13T00:00:00+07:00"
-            }
-        ]
+        "your_rating": 4
+    }
+}
+```
+
+##### Không đăng nhập (mã 200):
+```json
+{
+    "status": "success",
+    "data": {
+        "count": 2,
+        "avg_rating": 3.5
     }
 }
 ```
@@ -416,175 +372,24 @@
 ---
 
 #### Đăng tải bình luận lên topic
-`/topic/{id}/comment`
+`/topic/{id}/rating`
 - Request method: `POST`
-- Xử lý việc đăng tải bình luận lên topic
-- API nhận bình luận của người dùng, kiểm duyệt qua hệ thống AI
+- Xử lý tác vụ đánh giá topic của người dùng
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Nếu xác thực thất bại, trả về lỗi **Lỗi xác thực**, mã **401**
-- Lưu ý cho frontend: 
-    - Trong trường hợp có ảnh đính kèm, thực hiện *upload ảnh lên hệ thống trước*, API sẽ trả về URL của ảnh đó trên hệ thống. Khi đó mới thực hiện đăng tải bình luận kèm URL ảnh. 
-    - Có thể có 3 trường hợp:
-        - Bình luận được duyệt: trả về thông báo **Thành công**, mã **200**
-        - Bình luận bị tạm giữ lại: trả về thông báo **Đang kiểm duyệt**, mã **202**
-        - Bình luận bị chặn: trả về thông báo **Bị chặn**, mã **403**
-    - Trong trường hợp bình luận bị giữ lại hoặc bị chặn, frontend hiển thị chính xác thông báo lỗi `msg` được trả về từ API.
 - Yêu cầu request body:
 
 |Key|Value|Ghi chú|
 |:--|:----|------|
-|`content`|Nội dung bình luận||
 |`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
-|`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
 
 - Ví dụ request body:
 ```json
 {
-    "content": "Nội dung bình luận 1",
-    "rating": 3,
-    "img_url": "http://example.com/upload/img1.jpg" // có thể null
+    "rating": 3
 }
 ```
 
-- Ví dụ response:
-
-##### Thành công (mã 200):
-```json
-{
-    "status": "success",
-    "data": {
-        "comment_id": "uuid123", // ID của bình luận
-        "display_name": "Nguyen Van A", // tên hiển thị trên giao diện
-        "timestamp": "2026-04-13T07:00:00+07:00" // thời điểm đăng tải bình luận
-    }
-}
-```
-
-##### Đang kiểm duyệt (mã 202):
-```json
-{
-    "status": "pending",
-    "msg": "Bình luận của bạn đang được kiểm duyệt trước khi đăng tải."
-}
-```
-
-##### Lỗi xác thực (mã 401):
-```json
-{
-    "status": "error",
-    "msg": "Lỗi xác thực"
-}
-```
-
-##### Bị chặn (mã 403):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận của bạn bị chặn do vi phạm Tiêu chuẩn cộng đồng."
-}
-```
-
-##### Lỗi (mã 5xx):
-```json
-{
-    "status": "error",
-    "msg": "[thông báo lỗi]"
-}
-```
-
----
-
-#### Chỉnh sửa bình luận topic
-`/topic/{id}/comment`
-- Request method: `PUT`
-- Xử lý việc chỉnh sửa bình luận trên topic
-- API nhận bình luận của người dùng, kiểm duyệt qua hệ thống AI
-- Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
-- Nếu xác thực thất bại, trả về lỗi **Lỗi xác thực**, mã **401**
-- Nếu bình luận không tồn tại trong database, trả về lỗi **Không tìm thấy**, mã **404**
-- Lưu ý cho frontend: 
-    - Trong trường hợp có ảnh đính kèm, thực hiện *upload ảnh lên hệ thống trước*, API sẽ trả về URL của ảnh đó trên hệ thống. Khi đó mới thực hiện đăng tải bình luận kèm URL ảnh. 
-    - Có thể có 3 trường hợp:
-        - Bình luận được duyệt: trả về thông báo **Thành công**, mã **200**
-        - Bình luận bị tạm giữ lại: trả về thông báo **Đang kiểm duyệt**, mã **202**
-        - Bình luận bị chặn: trả về thông báo **Bị chặn**, mã **403**
-    - Trong trường hợp bình luận bị giữ lại hoặc bị chặn, frontend hiển thị chính xác thông báo lỗi `msg` được trả về từ API.
-- Yêu cầu request body:
-
-|Key|Value|Ghi chú|
-|:--|:----|------|
-|`cmt_id`|ID của bình luận||
-|`content`|Nội dung bình luận||
-|`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
-|`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
-
-- Ví dụ request body:
-```json
-{
-    "cmt_id": "uuid1",
-    "content": "Nội dung bình luận 1",
-    "rating": 3,
-    "img_url": "http://example.com/upload/img1.jpg" // có thể null
-}
-```
-
-- Ví dụ response:
-
-##### Thành công (mã 200):
-```json
-{
-    "status": "success"
-}
-```
-
-##### Đang kiểm duyệt (mã 202):
-```json
-{
-    "status": "pending",
-    "msg": "Bình luận của bạn đang được kiểm duyệt trước khi đăng tải."
-}
-```
-
-##### Lỗi xác thực (mã 401):
-```json
-{
-    "status": "error",
-    "msg": "Lỗi xác thực"
-}
-```
-
-##### Bị chặn (mã 403):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận của bạn bị chặn do vi phạm Tiêu chuẩn cộng đồng."
-}
-```
-
-##### Không tìm thấy (mã 404):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận không tồn tại"
-}
-```
-
-##### Lỗi (mã 5xx):
-```json
-{
-    "status": "error",
-    "msg": "[thông báo lỗi]"
-}
-```
-
----
-
-#### Xoá bình luận khỏi topic
-`/topic/{id}/comment/{cmt-id}`
-- Request method: `DELETE`
-- Xử lý việc xoá bình luận với ID `cmt-id` khỏi topic `id`
-- Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
-- Nếu xác thực thất bại, trả về lỗi **Lỗi xác thực**, mã **401**
 - Ví dụ response:
 
 ##### Thành công (mã 200):
@@ -599,51 +404,6 @@
 {
     "status": "error",
     "msg": "Lỗi xác thực"
-}
-```
-
-##### Không tìm thấy (mã 404):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận không tồn tại"
-}
-```
-
-##### Lỗi (mã 5xx):
-```json
-{
-    "status": "error",
-    "msg": "[thông báo lỗi]"
-}
-```
-
----
-
-#### Báo cáo bình luận topic
-`/topic/report-comment`
-- Request method: `POST`
-- Xử lý báo cáo vi phạm của người dùng về bình luận trên topic
-- Yêu cầu request body:
-
-|Key|Value|Ghi chú|
-|:--|:----|------|
-|`comment_id`|ID bình luận||
-|`reason`|Lý do báo cáo|Dự kiến gồm 4 loại: <br> `toxic` (ngôn từ xúc phạm) <br> `hate` (ngôn từ công kích) <br> `spam` (spam) <br> `image` (hình ảnh không phù hợp)|
-
-- Ví dụ request body:
-```json
-{
-    "comment_id": "cmt-id-1",
-    "reason": "toxic"
-}
-```
-- Ví dụ response:
-
-##### Thành công (mã 200):
-```json
-{
-    "status": "success"
 }
 ```
 
@@ -678,7 +438,14 @@
             "Từ khoá 1",
             "Từ khoá 2"
         ],
-        "timestamp": "2026-04-14T06:50:59+07:00"
+        "timestamp": "2026-04-14T06:50:59+07:00",
+        "topic": {
+            "topic_id": "topicid1",
+            "slug": "mo-dau",
+            "name": "Mở đầu",
+            "description": "Giới thiệu",
+            "cover": null
+        }
     }
 }
 ```
@@ -871,7 +638,6 @@
     "status": "success",
     "data": {
         "comment_id": "uuid123", // ID của bình luận
-        "display_name": "Nguyen Van A", // tên hiển thị trên giao diện
         "timestamp": "2026-04-13T07:00:00+07:00" // thời điểm đăng tải bình luận
     }
 }
@@ -1199,7 +965,7 @@
 - Request method: `GET`
 - Đọc dữ liệu xác thực trong cookie, từ đó trả về thông tin người dùng cho frontend hiển thị
 - Trường hợp không đăng nhập, trả về thông báo **Không đăng nhập**, mã **200**
-- Trường hợp thông tin xác thực không hợp lệ, trả về thông báo **Lỗi xác thực**, mã **401**. Frontend xử lý trên giao diện coi như không đăng nhập.
+- Trường hợp thông tin xác thực không hợp lệ, trả về thông báo **Lỗi xác thực**, mã **401**. Frontend không trả ra lỗi, xử lý giống như khi không đăng nhập.
 - Ví dụ response:
 
 ##### Thành công (mã 200):
@@ -1208,7 +974,8 @@
     "status": "success",
     "data": {
         "display_name": "Nguyen Van A",
-        "username": "userid1"
+        "username": "userid1",
+        "role": "user"
     }
 }
 ```
@@ -1256,16 +1023,18 @@
             {
                 "id": "topicid1",
                 "slug": "/duong-dan-den-topic-1",
-                "title": "Tiêu đề topic 1",
+                "name": "Tiêu đề topic 1",
                 "description": "Mô tả topic 1",
                 "cover": "http://example.com/img/topic1.jpg",
+                "liked_at": "2026-04-26T07:15:00+07:00"
             },
             {
                 "id": "topicid2",
                 "slug": "/duong-dan-den-topic-2",
-                "title": "Tiêu đề topic 2",
+                "name": "Tiêu đề topic 2",
                 "description": "Mô tả topic 2",
                 "cover": "http://example.com/img/topic2.jpg",
+                "liked_at": "2026-04-26T07:15:00+07:00"
             }
         ]
     }
@@ -1309,15 +1078,17 @@
                 "id": "postid1",
                 "slug": "/duong-dan-den-bai-viet-1",
                 "title": "Tiêu đề bài viết 1",
-                "subtitle": "Tóm tắt bài viết 1",
-                "cover": "http://example.com/img/post1.jpg"
+                "cover": "http://example.com/img/post1.jpg",
+                "published_at": "2026-04-26T07:00:00+07:00",
+                "liked_at": "2026-04-26T07:15:00+07:00"
             },
             {
                 "id": "postid2",
                 "slug": "/duong-dan-den-bai-viet-2",
                 "title": "Tiêu đề bài viết 2",
-                "subtitle": "Tóm tắt bài viết 2",
-                "cover": "http://example.com/img/post2.jpg"
+                "cover": "http://example.com/img/post2.jpg",
+                "published_at": "2026-04-26T07:00:00+07:00",
+                "liked_at": "2026-04-26T07:15:00+07:00"
             }
         ]
     }

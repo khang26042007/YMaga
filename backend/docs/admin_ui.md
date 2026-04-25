@@ -46,6 +46,42 @@
 
 ---
 
+#### Xác thực phiên đăng nhập
+`/admin/verify`
+- Request method: `GET`
+- Đọc dữ liệu xác thực trong cookie, từ đó trả về thông tin admin cho frontend hiển thị
+- Trường hợp token hỏng/hết hạn, trả về thông báo **Lỗi xác thực**, mã **401**.
+- Ví dụ response:
+
+##### Thành công (mã 200):
+```json
+{
+    "status": "success",
+    "data": {
+        "display_name": "Nguyen Van A",
+        "username": "userid1",
+        "role": "admin"
+    }
+}
+```
+
+##### Lỗi xác thực (mã 401):
+```json
+{
+    "status": "error",
+    "msg": "Lỗi xác thực"
+}
+```
+
+##### Lỗi (mã 4xx/5xx):
+```json
+{
+    "status": "error",
+    "msg": "[thông báo lỗi]"
+}
+```
+
+---
 
 #### Danh sách topic
 `/admin/topics`
@@ -65,11 +101,10 @@
     "data": [
         {
             "id": "topicid1",
-            "title": "Tiêu đề topic 1",
+            "name": "Tiêu đề topic 1",
             "description": "Mô tả topic 1",
             "cover": "http://example.com/img/topic1.jpg",
             "posts_count": 100,
-            "comments_count": 183,
             "links": [
                 {
                     "title": "Link liên quan 1",
@@ -79,16 +114,15 @@
                     "title": "Link liên quan 2",
                     "url": "http://banhkhuc.net/link-2.html", // URL
                 }
-            ],
+            ]
         },
         {
             "id": "topicid2",
-            "title": "Tiêu đề topic 2",
+            "name": "Tiêu đề topic 2",
             "description": "Mô tả topic 2",
             "cover": "http://example.com/img/topic2.jpg",
             "posts_count": 34,
-            "comments_count": 36,
-            "links": [],
+            "links": []
         }
     ]
 }
@@ -126,24 +160,13 @@
 |`title`|Tiêu đề topic|
 |`description`|Mô tả topic|
 |`cover`|URL ảnh cover|
-|`links`|Danh sách đường link liên quan|
 
 - Ví dụ request body:
 ```json
 {
-    "title": "Tiêu đề",
+    "name": "Tiêu đề",
     "description": "Mô tả",
-    "cover": "http://a.io/image.png",
-    "links": [
-        {
-            "title": "Tiêu đề link 1",
-            "url": "http://ptit.edu.vn"
-        },
-        {
-            "title": "Tiêu đề link 2",
-            "url": "http://mchart.id.vn"
-        }
-    ]
+    "cover": "http://a.io/image.png"
 }
 ```
 - Ví dụ response:
@@ -189,9 +212,10 @@
     "data": {
         "id": "topicid1",
         "slug": "/duong-dan-den-topic-1",
-        "title": "Tiêu đề topic 1",
+        "name": "Tiêu đề topic 1",
         "description": "Mô tả topic 1",
         "cover": "http://example.com/img/topic1.jpg",
+        "post_count": 100,
         "links": [
             {
                 "id": "uuid-1",
@@ -279,7 +303,7 @@
 |Key|Value|
 |:--|:----|
 |`slug`|Đường dẫn đến topic trên trang chính|
-|`title`|Tiêu đề|
+|`name`|Tiêu đề|
 |`description`|Mô tả|
 |`cover`|URL ảnh bìa|
 
@@ -287,7 +311,7 @@
 ```json
 {
     "slug": "/duong-dan-den-topic-1",
-    "title": "Tiêu đề topic 1",
+    "name": "Tiêu đề topic 1",
     "description": "Mô tả topic 1",
     "cover": "http://example.com/img/topic1.jpg"
 }
@@ -527,64 +551,6 @@
 
 ---
 
-
-#### Thay đổi trạng thái bình luận topic
-`/admin/topic-comment/{cmt-id}`
-- Request method: `PUT`
-- Thay đổi trạng thái bình luận có ID `cmt-id` trong topic
-    - `allow` (duyệt)
-    - `review` (chờ duyệt)
-    - `block` (bị chặn)
-- Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
-- Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
-- Trường hợp `cmt-id` không tồn tại trên database, trả về thông báo **Không tìm thấy**, mã **404**
-- Yêu cầu request body:
-
-|Key|Value|
-|:--|:----|
-|`status`|Trạng thái|
-- Ví dụ request body:
-```json
-{
-    "status": "review"
-}
-```
-- Ví dụ response:
-##### Thành công (mã 200):
-
-```json
-{
-    "status": "success"
-}
-```
-
-##### Lỗi xác thực (mã 401):
-```json
-{
-    "status": "error",
-    "msg": "Lỗi xác thực"
-}
-```
-
-##### Không tìm thấy (mã 404):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận không tồn tại"
-}
-```
-
-##### Lỗi (mã 5xx):
-```json
-{
-    "status": "error",
-    "msg": "[thông báo lỗi]"
-}
-```
-
----
-
-
 #### Danh sách bài viết
 `/admin/posts`
 - Request method: `GET`
@@ -658,15 +624,18 @@
 
 |Key|Value|Ghi chú|
 |:--|:----|:----|
+|`topic_id`|ID topic chứa bài viết đó|Frontend có thể thêm phần tìm topic ở phần đầu giao diện đăng bài|
 |`title`|Tiêu đề|
 |`subtitle`|Mô tả|
 |`body`|Nội dung|Dạng rich-text (HTML)|
 |`cover`|URL ảnh bìa bài viết|
-|`tags`|Thẻ (từ khoá)|
+|`tags`|Thẻ (từ khoá)|*Không bắt buộc*|
+|`status`|Trạng thái|`published` - đăng bài <br> `draft` - nháp <br> `review` - chờ duyệt|
 
 - Ví dụ request body:
 ```json
 {
+    "topic_id": "id1",
     "title": "Tiêu đề",
     "subtitle": "Tóm tắt",
     "body": "<p>Nội dung</p>",
@@ -674,7 +643,8 @@
     "tags": [
         "Từ khoá 1",
         "Từ khoá 2"
-    ]
+    ],
+    "status": "draft"
 }
 ```
 - Ví dụ response:
@@ -731,7 +701,14 @@
         "status": "published",
         "created_at": "2026-04-14T06:50:59+07:00",
         "updated_at": "2026-04-14T06:50:59+07:00",
-        "published_at": "2026-04-14T06:50:59+07:00"
+        "published_at": "2026-04-14T06:50:59+07:00",
+        "topic": {
+            "topic_id": "id1",
+            "slug": "mo-dau",
+            "name": "Mở đầu",
+            "description": "Giới thiệu",
+            "cover": null
+        }
     }
 }
 ```
@@ -805,14 +782,16 @@
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
 - Yêu cầu request body:
 
-|Key|Value|
-|:--|:----|
+|Key|Value|Ghi chú|
+|:--|:----|:----|
+|`topic_id`|ID của topic|Dùng khi muốn chuyển bài viết sang topic khác|
 |`slug`|Đường dẫn đến topic trên trang chính|
 |`title`|Tiêu đề|
 |`subtitle`|Mô tả|
 |`body`|Nội dung|Dạng rich-text (HTML)|
 |`cover`|URL ảnh bìa bài viết|
 |`tags`|Thẻ (từ khoá)|Là danh sách gồm nhiều từ khoá|
+|`status`|Trạng thái|`published` - đăng bài <br> `draft` - nháp <br> `review` - chờ duyệt|
 
 - Ví dụ response:
 ##### Thành công (mã 200):
@@ -972,63 +951,6 @@
 
 ---
 
-#### Thay đổi trạng thái bình luận bài viết
-`/admin/post-comment/{cmt-id}`
-- Request method: `PUT`
-- Thay đổi trạng thái bình luận có ID `cmt-id` trong bài viết
-    - `allow` (duyệt)
-    - `review` (chờ duyệt)
-    - `block` (bị chặn)
-- Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
-- Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
-- Trường hợp `cmt-id` không tồn tại trên database, trả về thông báo **Không tìm thấy**, mã **404**
-- Yêu cầu request body:
-
-|Key|Value|
-|:--|:----|
-|`status`|Trạng thái|
-- Ví dụ request body:
-```json
-{
-    "status": "review"
-}
-```
-
-- Ví dụ response:
-##### Thành công (mã 200):
-
-```json
-{
-    "status": "success"
-}
-```
-
-##### Lỗi xác thực (mã 401):
-```json
-{
-    "status": "error",
-    "msg": "Lỗi xác thực"
-}
-```
-
-##### Không tìm thấy (mã 404):
-```json
-{
-    "status": "error",
-    "msg": "Bình luận không tồn tại"
-}
-```
-
-##### Lỗi (mã 5xx):
-```json
-{
-    "status": "error",
-    "msg": "[thông báo lỗi]"
-}
-```
-
----
-
 #### Danh sách bình luận bị gắn cờ
 `/admin/flagged-comments`
 - Request method: `GET`
@@ -1044,21 +966,7 @@
     "status": "success",
     "data": {
         "count": 4,
-        "topics": [
-            {
-                "cmt_id": "uuid1",
-                "topic_id": "topicid1",
-                "username": "username1",
-                "content": "Chán đời"
-            },
-            {
-                "cmt_id": "uuid2",
-                "topic_id": "topicid2",
-                "username": "username1",
-                "content": "Chả có gì thú vị"
-            }
-        ],
-        "posts": [
+        "comments": [
             {
                 "cmt_id": "uuid3",
                 "post_id": "postid1",
@@ -1094,31 +1002,28 @@
 
 ---
 
-
-#### Xử lý bình luận
-`/admin/flagged-moderation`
+#### Thay đổi trạng thái bình luận bài viết
+`/admin/comment-moderate/{cmt-id}`
 - Request method: `PUT`
-- Thay đổi trạng thái bình luận bị gắn cờ `review` sang:
-    - trạng thái duyệt `allow`
-    - trạng thái chặn `block`
+- Thay đổi trạng thái bình luận có ID `cmt-id` trong bài viết
+    - `allow` (duyệt)
+    - `review` (chờ duyệt)
+    - `block` (bị chặn)
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
+- Trường hợp `cmt-id` không tồn tại trên database, trả về thông báo **Không tìm thấy**, mã **404**
 - Yêu cầu request body:
 
-|Key|Value|Ghi chú|
-|:--|:----|:----|
-|`cmt_id`|ID của bình luận|
-|`type`|Loại nội dung|`topic` hoặc `post`|
-|`status`|Trạng thái cần thay đổi|`allow` hoặc `block`|
-
+|Key|Value|
+|:--|:----|
+|`status`|Trạng thái|
 - Ví dụ request body:
 ```json
 {
-    "cmt_id": "cmtid4",
-    "type": "post",
-    "status": "block"
+    "status": "review"
 }
 ```
+
 - Ví dụ response:
 ##### Thành công (mã 200):
 

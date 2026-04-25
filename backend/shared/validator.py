@@ -49,7 +49,7 @@ def validate_admin(role):
     return role == "admin"
 
 def validate_new_topic(payload):
-    return all(item in payload for item in ["title", "description", "cover"])
+    return all(item in payload for item in ["name", "description", "cover"])
 
 def validate_link_topic(payload):
     return all(item in payload for item in ["title", "url"])

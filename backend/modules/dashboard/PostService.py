@@ -67,9 +67,9 @@ class PostService:
       
       sql = """
       INSERT INTO articles
-         (topic_id, slug, title, subtitle, body, cover_url, status, published_at)
+         (topic_id, slug, title, subtitle, body, tags, cover_url, status, published_at)
       VALUES
-         (%s, %s, %s, %s, %s, %s, %s, to_timestamp(%s))
+         (%s, %s, %s, %s, %s, %s, %s, %s, to_timestamp(%s))
       """
 
       topic_id = payload["topic_id"]
@@ -77,6 +77,7 @@ class PostService:
       title = payload["title"]
       subtitle = payload["subtitle"]
       body = payload["body"]
+      tags = payload["tags"] if "tags" in payload else None
       cover = payload["cover"]
       status = payload["status"]
       published_at = int(datetime.now().timestamp()) if status == "published" else None
@@ -84,7 +85,7 @@ class PostService:
       try:
          db_query(
             sql, 
-            (topic_id, slug, title, subtitle, body, cover, status, published_at), 
+            (topic_id, slug, title, subtitle, body, tags, cover, status, published_at), 
             fetch=False
          )
          return success()
