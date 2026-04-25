@@ -61,7 +61,9 @@ class TopicService:
          ar.published_at;
       """
       data = db_query(sql, (id,))
-      return success(data[0])
+      return success({
+         "posts": data
+      })
    
    def get_ratings(id, token):
       verify = optional_user(token)
