@@ -37,7 +37,7 @@ class TopicService:
       data = db_query(sql, (id,))
       return success(data[0])
    
-   def get_posts(id):
+   def get_posts(id, limit, offset):
       sql = """
       SELECT
          ar.article_id   AS id,
@@ -58,9 +58,10 @@ class TopicService:
          ar.title,
          ar.subtitle,
          ar.cover_url,
-         ar.published_at;
+         ar.published_at
+      LIMIT %s OFFSET %s;
       """
-      data = db_query(sql, (id,))
+      data = db_query(sql, (id, limit, (offset - 1) * limit))
       return success({
          "posts": data
       })

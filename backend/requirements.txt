@@ -2,5 +2,6 @@ fastapi
 psycopg2
 pyjwt
 bcrypt
-python-slugify
 supabase
+elasticsearch==8.7.0
+python-multipart

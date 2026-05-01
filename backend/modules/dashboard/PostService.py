@@ -1,14 +1,15 @@
 from psycopg2.errors import UniqueViolation, ForeignKeyViolation
-from datetime import datetime
+from datetime import datetime, timezone
 from core.dependencies import *
 from core.exceptions import *
 from shared.response import *
 from shared.validator import *
-from shared.slug import *
+from shared.text_process import *
+from services.search_handler import *
 
 class PostService:
 
-   def get_posts_list(token):
+   def get_posts_list(limit, offset, token):
       try:
          verify = get_current_user(token)
       except:
@@ -44,10 +45,12 @@ class PostService:
          ar.status,
          ar.created_at,
          ar.published_at,
-         ar.updated_at;
+         ar.updated_at
+      LIMIT %s
+      OFFSET %s
       """
 
-      data = db_query(sql)
+      data = db_query(sql, (limit, (offset - 1) * limit))
       return success({
          "count": len(data),
          "posts": data
@@ -69,32 +72,38 @@ class PostService:
       INSERT INTO articles
          (topic_id, slug, title, subtitle, body, tags, cover_url, status, published_at)
       VALUES
-         (%s, %s, %s, %s, %s, %s, %s, %s, to_timestamp(%s))
+         (%s, %s, %s, %s, %s, %s, %s, %s, %s::timestamptz)
+      RETURNING article_id AS id
       """
 
       topic_id = payload["topic_id"]
-      slug = slugify(payload["title"])
+      payload["slug"] = slugify(payload["title"])
+      slug = payload["slug"]
       title = payload["title"]
       subtitle = payload["subtitle"]
       body = payload["body"]
       tags = payload["tags"] if "tags" in payload else None
       cover = payload["cover"]
       status = payload["status"]
-      published_at = int(datetime.now().timestamp()) if status == "published" else None
+      payload["published_at"] = datetime.now(timezone.utc).isoformat() if status == "published" else None
+      published_at = payload["published_at"]
 
       try:
-         db_query(
+         data = db_query(
             sql, 
-            (topic_id, slug, title, subtitle, body, tags, cover, status, published_at), 
-            fetch=False
+            (topic_id, slug, title, subtitle, body, tags, cover, status, published_at)
          )
-         return success()
       except UniqueViolation:
          raise InvalidContentError("Vui lòng đặt tiêu đề khác để tránh trùng slug")
       except ForeignKeyViolation:
          raise InvalidContentError("Topic không tồn tại")
       except Exception as e:
          raise InvalidContentError(str(e))
+      
+      id = data[0]["id"]
+      index_new_post(id, payload)
+
+      return success()
 
    def get_post_info(id, token):
       try:
@@ -132,7 +141,7 @@ class PostService:
          raise NotFoundError("Bài viết không tồn tại")
       return success(data[0])
    
-   def edit_post(id, payload, token):
+   def edit_post(id, payload: dict, token):
       try:
          verify = get_current_user(token)
       except:
@@ -144,37 +153,46 @@ class PostService:
       sql = """
       UPDATE articles
       SET
-         topic_id = COALESCE(%s, topic_id)
+         topic_id = COALESCE(%s, topic_id),
          slug = COALESCE(%s, slug),
          title = COALESCE(%s, title),
          subtitle = COALESCE(%s, subtitle),
          body = COALESCE(%s, body),
          cover_url = COALESCE(%s, cover_url),
          status = COALESCE(%s, status),
-         tags = COALESCE(%s, tags)
+         tags = COALESCE(%s, tags),
+         published_at = COALESCE(%s, published_at),
+         updated_at = now()
       WHERE article_id = %s
       """
 
-      topic_id = payload["topic_id"] if "topic_id" in payload else None
-      slug = payload["slug"] if "slug" in payload else None
-      title = payload["title"] if "title" in payload else None
-      subtitle = payload["subtitle"] if "subtitle" in payload else None
-      body = payload["body"] if "body" in payload else None
-      cover_url = payload["cover_url"] if "cover_url" in payload else None
-      status = payload["status"] if "status" in payload else None
-      tags = payload["tags"] if "tags" in payload and isinstance(tags, list) else None
+      topic_id = payload.get("topic_id")
+      slug = payload.get("slug")
+      title = payload.get("title")
+      subtitle = payload.get("subtitle")
+      body = payload.get("body")
+      cover_url = payload.get("cover_url")
+      status = payload.get("status")
+      payload["published_at"] = datetime.now(timezone.utc).isoformat() if status == "published" else None
+      published_at = payload.get("published_at")
+
+      tags = payload.get("tags")
+      tags = tags if isinstance(tags, list) else None
  
       try:
          db_query(
             sql, 
-            (topic_id, slug, title, subtitle, body, cover_url, status, tags, id), 
+            (topic_id, slug, title, subtitle, body, cover_url, status, tags, published_at, id), 
             fetch=False
          )
-         return success()
       except UniqueViolation:
          raise InvalidContentError("Slug đã được sử dụng, vui lòng dùng slug khác")
       except Exception:
          raise NotFoundError("Bài viết không tồn tại")
+      
+      update_post(id, payload)
+      
+      return success()
    
    def delete_post(id, token):
       try:
@@ -191,4 +209,9 @@ class PostService:
       """
 
       db_query(sql, (id,), fetch=False)
+      try:
+         delete_post(id)
+      except:
+         pass
+
       return success()

@@ -2,6 +2,7 @@ from supabase import create_client
 from dotenv import load_dotenv
 import os
 from datetime import datetime
+import uuid
 
 load_dotenv()
 
@@ -17,7 +18,7 @@ MIME_MAP = {
 def upload_file(binary, content_type, username):
     ext = MIME_MAP.get(content_type, "bin")
     timestamp = str(int(datetime.now().timestamp()))
-    filename = f"{username}-{timestamp}.{ext}"
+    filename = f"{username}/{timestamp}/{str(uuid.uuid4())}.{ext}"
 
     # upload
     supabase.storage.from_("files").upload(

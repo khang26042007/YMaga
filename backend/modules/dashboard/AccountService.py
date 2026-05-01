@@ -3,11 +3,11 @@ from core.exceptions import *
 from core.security import *
 from shared.response import *
 from shared.validator import *
-from shared.slug import *
+from shared.text_process import *
 
 class AccountService:
 
-   def moderator_list(token):
+   def moderator_list(limit, offset, token):
       try:
          verify = get_current_user(token)
       except:
@@ -25,10 +25,11 @@ class AccountService:
       WHERE role IN ('admin', 'mod')
       ORDER BY 
          display_name DESC NULLS LAST, 
-         username DESC;
+         username DESC
+      LIMIT %s OFFSET %s
       """
  
-      data = db_query(sql, fetch=False)
+      data = db_query(sql, (limit, (offset - 1) * limit))
       return success(data)
 
    def create_moderator(payload, token):

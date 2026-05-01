@@ -211,7 +211,7 @@ class UserService:
       
       return success()
    
-   def liked_posts(token):
+   def liked_posts(limit, offset, token):
       try:
          verify = get_current_user(token)
       except:
@@ -229,8 +229,9 @@ class UserService:
          FROM liked_article li
          JOIN articles ar ON ar.article_id = li.article_id
          WHERE li.username = %s
+         LIMIT %s OFFSET %s
          """, 
-         (verify["user"],)
+         (verify["user"], limit, (offset - 1) * limit)
       )
       
       return success({
@@ -238,7 +239,7 @@ class UserService:
          "posts": data
       })
    
-   def liked_topics(token):
+   def liked_topics(limit, offset, token):
       try:
          verify = get_current_user(token)
       except:
@@ -256,8 +257,9 @@ class UserService:
          FROM liked_topic li
          JOIN topics ar ON ar.topic_id = li.topic_id
          WHERE li.username = %s
+         LIMIT %s OFFSET %s
          """, 
-         (verify["user"],)
+         (verify["user"], limit, (offset - 1) * limit)
       )
       
       return success({

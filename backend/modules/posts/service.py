@@ -33,7 +33,7 @@ class PostService:
 
          FROM articles ar
          JOIN topics t ON t.topic_id = ar.topic_id
-         WHERE ar.status = 'published'
+         WHERE ar.article_id = %s AND ar.status = 'published'
       """
       data = db_query(sql, (id,))
       if data:
@@ -41,7 +41,7 @@ class PostService:
       else:
          raise NotFoundError("Bài viết không tồn tại")
    
-   def get_comments(id):
+   def get_comments(id, limit, offset):
       sql = """
       SELECT 
          cmt.id AS comment_id, 
@@ -58,8 +58,9 @@ class PostService:
       JOIN users u ON cmt.username = u.username
       WHERE cmt.article_id = %s AND cmt.status = 'allow'
       ORDER BY cmt.updated_at DESC
+      LIMIT %s OFFSET %s
       """
-      data = db_query(sql, (id,))
+      data = db_query(sql, (id, limit, (offset - 1) * limit))
    
       if data:
          rating_sum = [item["rating"] if "rating" in item else 0 for item in data]
@@ -72,7 +73,7 @@ class PostService:
       else:
          raise NotFoundError("Bài viết không tồn tại")
    
-   def post_comment(id, payload, token):
+   def post_comment(id, payload: dict, token):
       if not validate_comment(payload):
          raise InvalidContentError
       
@@ -81,13 +82,13 @@ class PostService:
       except:
          raise AuthError("Lỗi xác thực")
 
-      content = payload["content"] if "content" in payload else None
-      rating = payload["rating"] if "rating" in payload else 0
-      img_url = payload["img_url"] if "img_url" in payload else None
+      content = payload.get("content")
+      rating = payload.get("rating", 0)
+      img_url = payload.get("img_url")
 
       payload = {
          "text": content,
-         # "image_path": img_url
+         "image_url": img_url
       }
 
       res = requests.post(moderation_url, json=payload).json()
@@ -151,15 +152,15 @@ class PostService:
       except:
          raise AuthError("Lỗi xác thực")
 
-      cmt_id = payload["cmt_id"] if "cmt_id" in payload else None
-      content = payload["content"] if "content" in payload else None
-      rating = payload["rating"] if "rating" in payload else None
-      img_url = payload["img_url"] if "img_url" in payload else None
+      cmt_id = payload.get("cmt_id")
+      content = payload.get("content")
+      rating = payload.get("rating")
+      img_url = payload.get("img_url")
 
       payload = {
          "comment_id": cmt_id,
          "text": content,
-         # "image_path": img_url
+         "image_url": img_url
       }
 
       res = requests.post(moderation_url, json=payload).json()

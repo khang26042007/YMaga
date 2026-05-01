@@ -8,8 +8,8 @@ def get_topic(id):
     return TopicService.get_topic(id)
 
 @router.get("/{id}/posts")
-def get_posts(id):
-    return TopicService.get_posts(id)
+def get_posts(id, limit: int, offset: int):
+    return TopicService.get_posts(id, limit, offset)
 
 @router.get("/{id}/ratings")
 def get_ratings(id, req: Request):

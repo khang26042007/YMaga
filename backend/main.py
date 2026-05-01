@@ -1,14 +1,24 @@
 from fastapi import FastAPI
 import uvicorn
+import asyncio
+from contextlib import asynccontextmanager
 from core.exceptions import *
 from modules.home.controller import router as home_router
+from modules.search.controller import router as search_router
 from modules.posts.controller import router as post_router
 from modules.topics.controller import router as topic_router
 from modules.user.controller import router as user_router
 from modules.upload.controller import router as upload_router
 from modules.dashboard.controller import router as admin_router
+from services.search_handler import init_search
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await asyncio.to_thread(init_search)
+    yield
+
+app = FastAPI(lifespan=lifespan)
+
 app.add_exception_handler(NotFoundError, not_found_handler)
 app.add_exception_handler(AuthError, unauthorized_handler)
 app.add_exception_handler(UserVerifyError, user_verify_handler)
@@ -18,6 +28,7 @@ app.add_exception_handler(ConflictError, conflict_handler)
 app.add_exception_handler(FileNotSupportError, file_error_handler)
 app.add_exception_handler(PendingModerationError, pending_handler)
 app.include_router(home_router)
+app.include_router(search_router)
 app.include_router(post_router)
 app.include_router(topic_router)
 app.include_router(user_router)

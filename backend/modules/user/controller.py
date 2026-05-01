@@ -35,11 +35,11 @@ async def user_edit(req: Request, res: Response):
     return UserService.user_edit(res, payload, cookies)
 
 @router.get("/liked-topics")
-async def liked_topics(req: Request):
+async def liked_topics(limit: int, offset: int, req: Request):
     token = req.cookies.get("access-token")
-    return UserService.liked_topics(token)
+    return UserService.liked_topics(limit, offset, token)
 
 @router.get("/liked-posts")
-async def liked_posts(req: Request):
+async def liked_posts(limit: int, offset: int, req: Request):
     token = req.cookies.get("access-token")
-    return UserService.liked_posts(token)
+    return UserService.liked_posts(limit, offset, token)

@@ -8,8 +8,8 @@ def get_post(id):
     return PostService.get_post(id)
 
 @router.get("/{id}/comments")
-def get_comments(id):
-    return PostService.get_comments(id)
+def get_comments(id, limit: int, offset: int):
+    return PostService.get_comments(id, limit, offset)
 
 @router.post("/{id}/comment")
 async def post_comment(id, req: Request):

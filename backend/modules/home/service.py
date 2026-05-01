@@ -1,4 +1,5 @@
 from core.dependencies import db_query
+from shared.response import *
 
 class Home:
    
@@ -18,9 +19,9 @@ class Home:
       LIMIT 10;
       """
       data = db_query(sql)
-      return {
+      return success({
          "posts": data
-      }
+      })
    
    def get_latest():
       sql = """
@@ -37,6 +38,6 @@ class Home:
       LIMIT 20
       """
       data = db_query(sql)
-      return {
+      return success({
          "posts": data
-      }
+      })

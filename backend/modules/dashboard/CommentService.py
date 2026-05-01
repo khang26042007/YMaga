@@ -2,7 +2,7 @@ from core.dependencies import *
 from core.exceptions import *
 from shared.response import *
 from shared.validator import *
-from shared.slug import *
+from shared.text_process import *
 
 class CommentService:
 
@@ -45,7 +45,7 @@ class CommentService:
 
       return success()
 
-   def get_flagged_comments(token):
+   def get_flagged_comments(limit, offset, token):
       try:
          verify = get_current_user(token)
       except:
@@ -68,8 +68,9 @@ class CommentService:
       JOIN articles ar ON cmt.article_id = ar.article_id
       WHERE cmt.status = 'review'
       ORDER BY cmt.updated_at DESC
+      LIMIT %s OFFSET %s
       """
-      data = db_query(sql)
+      data = db_query(sql, (limit, (offset - 1) * limit))
       return success({
          "count": len(data),
          "comments": data

@@ -3,11 +3,12 @@ from core.dependencies import *
 from core.exceptions import *
 from shared.response import *
 from shared.validator import *
-from shared.slug import *
+from shared.text_process import *
+from services.search_handler import *
 
 class TopicService:
 
-   def get_topic_list(token):
+   def get_topic_list(limit, offset, token):
       try:
          verify = get_current_user(token)
       except:
@@ -42,9 +43,11 @@ class TopicService:
          ) AS links
 
       FROM topics t
+      LIMIT %s
+      OFFSET %s
       """
 
-      data = db_query(sql)
+      data = db_query(sql, (limit, (offset - 1) * limit))
       return success(data)
 
    def create_topic(payload, token):
@@ -64,14 +67,19 @@ class TopicService:
          (slug, name, description, cover_url)
       VALUES
          (%s, %s, %s, %s)
+      RETURNING topic_id AS id
       """
 
-      slug = slugify(payload["name"])
+      payload["slug"] = slugify(payload["name"])
+      slug = payload["slug"]
       name = payload["name"]
       description = payload["description"]
       cover = payload["cover"]
 
-      db_query(sql, (slug, name, description, cover), fetch=False)
+      data = db_query(sql, (slug, name, description, cover))
+      id = data[0]["id"]
+
+      index_new_topic(id, payload)
       return success()
 
    def get_topic_info(id, token):
@@ -117,7 +125,7 @@ class TopicService:
          raise NotFoundError("Topic không tồn tại")
       return success(data[0])
    
-   def edit_topic(id, payload, token):
+   def edit_topic(id, payload: dict, token):
       try:
          verify = get_current_user(token)
       except:
@@ -136,18 +144,21 @@ class TopicService:
       WHERE topic_id = %s
       """
 
-      slug = payload["slug"] if "slug" in payload else None
-      name = payload["name"] if "name" in payload else None
-      description = payload["description"] if "description" in payload else None
-      cover_url = payload["cover_url"] if "cover_url" in payload else None
+      slug = payload.get("slug")
+      name = payload.get("name")
+      description = payload.get("description")
+      cover_url = payload.get("cover_url")
  
       try:
          db_query(sql, (slug, name, description, cover_url, id), fetch=False)
-         return success()
       except UniqueViolation:
          raise InvalidContentError("Slug đã được sử dụng, vui lòng dùng slug khác")
       except Exception:
          raise NotFoundError("Topic không tồn tại")
+      
+      update_topic(id, payload)
+      
+      return success()
    
    def delete_topic(id, token):
       try:
@@ -164,9 +175,15 @@ class TopicService:
       """
 
       db_query(sql, (id,), fetch=False)
+
+      try:
+         delete_topic(id)
+      except:
+         pass
+      
       return success()
    
-   def get_topic_posts(id, token):
+   def get_topic_posts(id, limit, offset, token):
       try:
          verify = get_current_user(token)
       except:
@@ -203,9 +220,11 @@ class TopicService:
          ar.status,
          ar.created_at,
          ar.published_at,
-         ar.updated_at;
+         ar.updated_at
+      LIMIT %s   
+      OFFSET %s
       """
-      data = db_query(sql, (id,))
+      data = db_query(sql, (id, limit, (offset - 1) * limit))
       return success({
          "count": len(data),
          "posts": data
