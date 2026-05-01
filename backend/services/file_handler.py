@@ -15,10 +15,13 @@ MIME_MAP = {
     "image/png": "png"
 }
 
-def upload_file(binary, content_type, username):
+def upload_file(binary, content_type, username=None, path=None):
     ext = MIME_MAP.get(content_type, "bin")
     timestamp = str(int(datetime.now().timestamp()))
-    filename = f"{username}/{timestamp}/{str(uuid.uuid4())}.{ext}"
+    if path:
+        filename = f"{path}/{timestamp}/{str(uuid.uuid4())}.{ext}"
+    else:
+        filename = f"{username}/{timestamp}/{str(uuid.uuid4())}.{ext}"
 
     # upload
     supabase.storage.from_("files").upload(

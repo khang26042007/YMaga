@@ -12,5 +12,5 @@ class FileService:
          raise AuthError("Lỗi xác thực")
 
       username = verify["user"]
-      return success(upload_file(binary, content_type, username))
+      return success(upload_file(binary, content_type, username=username))
       
