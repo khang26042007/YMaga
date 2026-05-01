@@ -18,7 +18,7 @@ MIME_MAP = {
 def upload_file(binary, content_type, username=None, path=None):
     ext = MIME_MAP.get(content_type, "bin")
     timestamp = str(int(datetime.now().timestamp()))
-    if path:
+    if path is not None:
         filename = f"{path}/{timestamp}/{str(uuid.uuid4())}.{ext}"
     else:
         filename = f"{username}/{timestamp}/{str(uuid.uuid4())}.{ext}"
