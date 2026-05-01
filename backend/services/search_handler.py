@@ -25,6 +25,13 @@ articles_index_body = {
                         "lowercase",
                         "ascii_folding"
                     ]
+                },
+                "vi_no_diacritic": {
+                    "tokenizer": "standard",
+                    "filter": [
+                        "lowercase",
+                        "asciifolding"
+                    ]
                 }
             },
             "filter": {
@@ -41,8 +48,13 @@ articles_index_body = {
                 "type": "text",
                 "analyzer": "my_vi_analyzer",
                 "fields": {
-                    "keyword": {
-                        "type": "keyword"
+                    "single": {
+                        "type": "text",
+                        "analyzer": "simple"
+                    },
+                    "no_diacritic": {
+                        "type": "text",
+                        "analyzer": "vi_no_diacritic"
                     }
                 }
             },
@@ -50,8 +62,13 @@ articles_index_body = {
                 "type": "text",
                 "analyzer": "my_vi_analyzer",
                 "fields": {
-                    "keyword": {
-                        "type": "keyword"
+                    "single": {
+                        "type": "text",
+                        "analyzer": "simple"
+                    },
+                    "no_diacritic": {
+                        "type": "text",
+                        "analyzer": "vi_no_diacritic"
                     }
                 }
             },
@@ -75,6 +92,13 @@ topics_index_body = {
                         "lowercase",
                         "ascii_folding"
                     ]
+                },
+                "vi_no_diacritic": {
+                    "tokenizer": "standard",
+                    "filter": [
+                        "lowercase",
+                        "asciifolding"
+                    ]
                 }
             },
             "filter": {
@@ -91,8 +115,13 @@ topics_index_body = {
                 "type": "text",
                 "analyzer": "my_vi_analyzer",
                 "fields": {
-                    "keyword": {
-                        "type": "keyword"
+                    "single": {
+                        "type": "text",
+                        "analyzer": "simple"
+                    },
+                    "no_diacritic": {
+                        "type": "text",
+                        "analyzer": "vi_no_diacritic"
                     }
                 }
             },
@@ -100,8 +129,13 @@ topics_index_body = {
                 "type": "text",
                 "analyzer": "my_vi_analyzer",
                 "fields": {
-                    "keyword": {
-                        "type": "keyword"
+                    "single": {
+                        "type": "text",
+                        "analyzer": "simple"
+                    },
+                    "no_diacritic": {
+                        "type": "text",
+                        "analyzer": "vi_no_diacritic"
                     }
                 }
             }
@@ -184,27 +218,84 @@ def init_search():
     print("Ready to search")
 
 def post_query(query: str):
-    title_match = {
-        "multi_match": {
-            "query": query,
-            "fields": ["title", "subtitle"],
-            "fuzziness": "AUTO"
+    if len(query.split()) == 1:
+        if query.isascii():
+            title_match = {
+                "multi_match": {
+                    "query": query,
+                    "fields": [
+                        "title.no_diacritic^2", "subtitle.no_diacritic^1.5"
+                    ]
+                }
+            }
+        else:
+            title_match = {
+                "multi_match": {
+                    "query": query,
+                    "fields": [
+                        "title.single^2", "subtitle.single^1.5"
+                    ]
+                }
+            }
+    else:
+        title_match = {
+            "multi_match": {
+                "query": query,
+                "fields": ["title^2", "subtitle^1.5"],
+                "fuzziness": "AUTO"
+            }
         }
-    }
 
     tag_match = {
         "term": {
-            "tags": query
+            "tags": {
+                "value": query,
+                "boost": 2.5
+            }
         }
     }
 
     tag_ascii_match = {
         "term": {
-            "tags_ascii": query
+            "tags_ascii": {
+                "value": query,
+                "boost": 2.5
+            }
         }
     }
 
     return title_match, tag_match, tag_ascii_match
+
+def topic_query(query: str):
+    if len(query.split()) == 1:
+        if query.isascii():
+            return {
+                "multi_match": {
+                    "query": query,
+                    "fields": [
+                        "name.no_diacritic^2", "description.no_diacritic^1.5"
+                    ]
+                }
+            }
+        else:
+            return {
+                "multi_match": {
+                    "query": query,
+                    "fields": [
+                        "name.single^2", "description.single^1.5"
+                    ]
+                }
+            }
+    else:
+        return {
+            "multi_match": {
+                "query": query,
+                "fields": [
+                    "name^2", "description^1.5"
+                ],
+                "fuzziness": "AUTO"
+            }
+        }
 
 def user_search_posts(query: str):
     title_match, tag_match, tag_ascii_match = post_query(query)
@@ -261,16 +352,12 @@ def admin_search_posts(query: str):
     ]
 
 def search_topics(query: str):
+    match_query = topic_query(query)
+
     res = es.search(
         _source=["slug", "name", "description", "cover"],
         index="topics",
-        query={
-            "multi_match": {
-                "query": query,
-                "fields": ["name", "description"],
-                "fuzziness": "AUTO"
-            }
-        }
+        query=match_query
     )
 
     return [
