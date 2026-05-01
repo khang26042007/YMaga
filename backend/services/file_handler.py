@@ -12,7 +12,8 @@ supabase = create_client(url, key)
 
 MIME_MAP = {
     "image/jpeg": "jpg",
-    "image/png": "png"
+    "image/png": "png",
+    "image/webp": "webp"
 }
 
 def upload_file(binary, content_type, username=None):
