@@ -13,6 +13,9 @@ def remove_accents(text):
     return text
 
 def slugify(text):
+    if not text:
+        return None
+    
     text = remove_accents(text).lower()
     text = re.sub(r'[^a-z0-9]+', '-', text)
     text = text.strip('-')

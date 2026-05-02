@@ -167,7 +167,7 @@ class PostService:
       """
 
       topic_id = payload.get("topic_id")
-      slug = payload.get("slug")
+      slug = payload.get("slug", slugify(payload.get("title")))
       title = payload.get("title")
       subtitle = payload.get("subtitle")
       body = payload.get("body")

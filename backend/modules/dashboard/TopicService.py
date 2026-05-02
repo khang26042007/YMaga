@@ -140,11 +140,12 @@ class TopicService:
          slug = COALESCE(%s, slug),
          name = COALESCE(%s, name),
          description = COALESCE(%s, description),
-         cover_url = COALESCE(%s, cover_url)
+         cover_url = COALESCE(%s, cover_url),
+         updated_at = now()
       WHERE topic_id = %s
       """
 
-      slug = payload.get("slug")
+      slug = payload.get("slug", slugify(payload.get("name")))
       name = payload.get("name")
       description = payload.get("description")
       cover_url = payload.get("cover_url")

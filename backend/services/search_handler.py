@@ -224,6 +224,7 @@ def post_query(query: str):
                 "multi_match": {
                     "query": query,
                     "fields": [
+                        "title.single^2.5", "subtitle.single^2",
                         "title.no_diacritic^2", "subtitle.no_diacritic^1.5"
                     ]
                 }
@@ -250,7 +251,7 @@ def post_query(query: str):
         "term": {
             "tags": {
                 "value": query,
-                "boost": 2.5
+                "boost": 15
             }
         }
     }
@@ -259,7 +260,7 @@ def post_query(query: str):
         "term": {
             "tags_ascii": {
                 "value": query,
-                "boost": 2.2
+                "boost": 10
             }
         }
     }
@@ -268,24 +269,14 @@ def post_query(query: str):
 
 def topic_query(query: str):
     if len(query.split()) == 1:
-        if query.isascii():
-            return {
-                "multi_match": {
-                    "query": query,
-                    "fields": [
-                        "name.no_diacritic^2", "description.no_diacritic^1.5"
-                    ]
-                }
+        return {
+            "multi_match": {
+                "query": query,
+                "fields": [
+                    "name.single^2", "description.single^1.5"
+                ]
             }
-        else:
-            return {
-                "multi_match": {
-                    "query": query,
-                    "fields": [
-                        "name.single^2", "description.single^1.5"
-                    ]
-                }
-            }
+        }
     else:
         return {
             "multi_match": {
@@ -299,11 +290,7 @@ def topic_query(query: str):
 
 def user_search_posts(query: str):
     title_match, tag_match, tag_ascii_match = post_query(query)
-
-    res = es.search(
-        _source=["slug", "title", "subtitle", "cover", "timestamp"],
-        index="articles",
-        query={
+    query = {
             "bool": {
                 "should": [
                     title_match,
@@ -316,6 +303,11 @@ def user_search_posts(query: str):
                 "minimum_should_match": 1
             }
         }
+    print(query)
+    res = es.search(
+        _source=["slug", "title", "subtitle", "cover", "timestamp"],
+        index="articles",
+        query=query
     )
 
     return [
@@ -422,7 +414,7 @@ def update_topic(id, payload: dict):
         es.update(
             index="topics",
             id=id,
-            document=update_doc
+            doc=update_doc
         )
 
 def update_post(id, payload: dict):
