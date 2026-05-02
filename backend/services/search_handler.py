@@ -319,16 +319,17 @@ def user_search_posts(query: str):
     ]
 
 def admin_search_posts(query: str):
-    title_match, tag_match = post_query(query)
+    title_match, tag_match, tag_ascii_match = post_query(query)
 
     res = es.search(
-        _source=["slug", "title", "subtitle", "cover", "timestamp"],
+        _source=["slug", "title", "subtitle", "cover", "timestamp", "status"],
         index="articles",
         query={
             "bool": {
                 "should": [
                     title_match,
-                    tag_match
+                    tag_match, 
+                    tag_ascii_match
                 ],
                 "minimum_should_match": 1
             }
