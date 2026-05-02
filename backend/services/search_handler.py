@@ -259,7 +259,7 @@ def post_query(query: str):
         "term": {
             "tags_ascii": {
                 "value": query,
-                "boost": 2.5
+                "boost": 2.2
             }
         }
     }
