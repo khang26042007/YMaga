@@ -148,7 +148,7 @@ class TopicService:
       slug = payload.get("slug", slugify(payload.get("name")))
       name = payload.get("name")
       description = payload.get("description")
-      cover_url = payload.get("cover_url")
+      cover_url = payload.get("cover")
  
       try:
          db_query(sql, (slug, name, description, cover_url, id), fetch=False)

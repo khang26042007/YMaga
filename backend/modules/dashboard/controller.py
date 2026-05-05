@@ -116,9 +116,9 @@ async def moderate_comment(id, req: Request):
     return CommentService.moderate_comment(id, payload, token)
 
 @router.get("/users")
-async def moderator_list(limit: int, offset: int, req: Request):
+async def moderator_list(req: Request):
     token = req.cookies.get("admin-access-token")
-    return AccountService.moderator_list(limit, offset, token)
+    return AccountService.moderator_list(token)
 
 @router.post("/user")
 async def create_moderator(req: Request):

@@ -7,7 +7,7 @@ from shared.text_process import *
 
 class AccountService:
 
-   def moderator_list(limit, offset, token):
+   def moderator_list(token):
       try:
          verify = get_current_user(token)
       except:
@@ -26,10 +26,9 @@ class AccountService:
       ORDER BY 
          display_name DESC NULLS LAST, 
          username DESC
-      LIMIT %s OFFSET %s
       """
  
-      data = db_query(sql, (limit, (offset - 1) * limit))
+      data = db_query(sql)
       return success(data)
 
    def create_moderator(payload, token):
