@@ -171,7 +171,7 @@ class PostService:
       title = payload.get("title")
       subtitle = payload.get("subtitle")
       body = payload.get("body")
-      cover_url = payload.get("cover_url")
+      cover_url = payload.get("cover")
       status = payload.get("status")
       payload["published_at"] = datetime.now(timezone.utc).isoformat() if status == "published" else None
       published_at = payload.get("published_at")
