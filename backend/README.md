@@ -17,6 +17,7 @@ Bấm vào từng Route để xem chi tiết.
 |:------|:-------|:------|
 |[`/home/featured`](docs/main_ui.md#bài-viết-nổi-bật)|`GET`|Hiển thị bài viết nổi bật trên trang chủ|
 |[`/home/latest`](docs/main_ui.md#bài-viết-mới-nhất)|`GET`|Hiển thị bài viết mới nhất trên trang chủ|
+|[`/home/topics`](docs/main_ui.md#danh-sách-topic)|`GET`|Hiển thị danh sách topic|
 |[`/search/query`](docs/main_ui.md#tìm-kiếm)|`GET`|Nhận từ khoá từ người dùng, trả về kết quả tìm kiếm|
 |[`/topic/{id}`](docs/main_ui.md#topic)|`GET`|Hiển thị nội dung trang Topic|
 |[`/topic/{id}/posts`](docs/main_ui.md#dach-sách-bài-viết-trong-topic)|`GET`|Danh sách bài viết trong Topic|

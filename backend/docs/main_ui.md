@@ -84,6 +84,57 @@
 
 ---
 
+#### Danh sách topic
+`/home/topics`
+- Request method: `GET`
+- Trả về danh sách các topic
+- Ví dụ response:
+
+##### Thành công (mã 200):
+```json
+{
+    "status": "success",
+    "data": {
+        "topics": [
+            {
+                "id": "3d90b6a7-0d3f-408a-8576-3289062b05f8",
+                "slug": "nghi-le-giai-phong-mien-nam",
+                "name": "Nghỉ lễ giải phóng miền Nam",
+                "description": "Tất tần tật về kỳ nghỉ lễ lớn của cả nước.",
+                "cover": "http://a.io/image.png",
+                "post_count": 4
+            },
+            {
+                "id": "b633b13c-add1-4980-b096-1885b93c5753",
+                "slug": "world-cup-2026",
+                "name": "World Cup 2026",
+                "description": "Tất tần tật về World Cup 2026, câu chuyện bản quyền, chuyện chuyên môn, chuyện bên lề",
+                "cover": "https://cdn-images.vtv.vn/66349b6076cb4dee98746cf1/2026/04/14/z7721033810010-2b2b850372b0b7185371dfc6f6c9e3a5-50565501257973803944776.jpg",
+                "post_count": 2
+            },
+            {
+                "id": "d70975aa-5fb4-4bdc-9bf6-38cf90123b80",
+                "slug": "the-thao",
+                "name": "Thể thao",
+                "description": "Bóng đá, cầu lông, bóng chuyền...",
+                "cover": null,
+                "post_count": 1
+            }
+        ]
+    }
+}
+```
+
+##### Lỗi (mã 5xx):
+```json
+{
+    "status": "error",
+    "msg": "[thông báo lỗi]"
+}
+```
+
+---
+
 #### Tìm kiếm
 `/search/query?keyword={keyword}`
 - Request method: `GET`
