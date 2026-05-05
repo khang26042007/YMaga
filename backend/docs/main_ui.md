@@ -565,7 +565,7 @@
         "avg_rating": 3.5,
         "comments": [
             {
-                "comment_id": "uuid1",
+                "id": "uuid1",
                 "user": "username1",
                 "display_name": "Nguyen Van A",
                 "edited": false, // bình luận chưa được chỉnh sửa
@@ -575,7 +575,7 @@
                 "timestamp": "2026-04-12T00:00:00+07:00"
             },
             {
-                "comment_id": "uuid2",
+                "id": "uuid2",
                 "user": "username2",
                 "display_name": "Tran Van B",
                 "edited": true, // bình luận đã được chỉnh sửa
@@ -696,7 +696,7 @@
 
 |Key|Value|Ghi chú|
 |:--|:----|------|
-|`cmt_id`|ID của bình luận||
+|`id`|ID của bình luận||
 |`content`|Nội dung bình luận||
 |`rating`|Số sao đánh giá|Là số tự nhiên từ 0-5|
 |`img_url`|URL ảnh đính kèm|Lấy từ response API `/file-upload` sau khi upload ảnh lên hệ thống|
@@ -704,7 +704,7 @@
 - Ví dụ request body:
 ```json
 {
-    "cmt_id": "uuid1",
+    "id": "uuid1",
     "content": "Nội dung bình luận 1",
     "rating": 3,
     "img_url": "http://example.com/upload/img1.jpg" // có thể null
@@ -811,13 +811,13 @@
 
 |Key|Value|Ghi chú|
 |:--|:----|------|
-|`comment_id`|ID bình luận||
+|`cmt_id`|ID bình luận||
 |`reason`|Lý do báo cáo|Dự kiến gồm 4 loại: <br> `toxic` (ngôn từ xúc phạm) <br> `hate` (ngôn từ công kích) <br> `spam` (spam) <br> `image` (hình ảnh không phù hợp)|
 
 - Ví dụ request body:
 ```json
 {
-    "comment_id": "cmt-id-1",
+    "cmt_id": "cmt-id-1",
     "reason": "toxic"
 }
 ```

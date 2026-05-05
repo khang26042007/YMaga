@@ -14,7 +14,7 @@ class PostService:
    def get_post(id):
       sql = """
       SELECT 
-         ar.article_id,
+         ar.article_id AS id,
          ar.slug,
          ar.title,
          ar.subtitle,
@@ -44,7 +44,7 @@ class PostService:
    def get_comments(id, limit, offset):
       sql = """
       SELECT 
-         cmt.id AS comment_id, 
+         cmt.id, 
          cmt.content,
          cmt.edited,
          cmt.rating,

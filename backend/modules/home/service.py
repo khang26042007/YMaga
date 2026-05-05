@@ -6,15 +6,21 @@ class Home:
    def get_featured():
       sql = """
       SELECT 
-         article_id, slug, title, subtitle,
-         cover_url AS cover,
-         updated_at AS timestamp,
+         ar.article_id AS id, ar.slug, ar.title, ar.subtitle,
+         ar.cover_url AS cover,
+         ar.updated_at AS timestamp,
          (
             SELECT COUNT(*)
             FROM liked_article la
-            WHERE la.article_id = articles.article_id
-         ) AS like_count
-      FROM articles
+            WHERE la.article_id = ar.article_id
+         ) AS like_count,
+         json_build_object(
+            'topic_id', t.topic_id,
+            'slug', t.slug,
+            'name', t.name
+         ) AS topic
+      FROM articles ar
+      JOIN topics t ON t.topic_id = ar.topic_id
       ORDER BY like_count DESC
       LIMIT 10;
       """
@@ -26,15 +32,22 @@ class Home:
    def get_latest():
       sql = """
       SELECT 
-         article_id, slug, title, subtitle, 
-         cover_url AS cover, updated_at AS timestamp,
+         ar.article_id AS id, ar.slug, ar.title, ar.subtitle, 
+         ar.cover_url AS cover, 
+         ar.updated_at AS timestamp,
          (
             SELECT COUNT(*)
             FROM liked_article la
-            WHERE la.article_id = articles.article_id
-         ) AS like_count
-      FROM articles
-      ORDER BY updated_at DESC
+            WHERE la.article_id = ar.article_id
+         ) AS like_count,
+         json_build_object(
+            'topic_id', t.topic_id,
+            'slug', t.slug,
+            'name', t.name
+         ) AS topic
+      FROM articles ar
+      JOIN topics t ON t.topic_id = ar.topic_id
+      ORDER BY ar.updated_at DESC
       LIMIT 20
       """
       data = db_query(sql)
