@@ -54,3 +54,21 @@ class Home:
       return success({
          "posts": data
       })
+   
+   def get_topics():
+      sql = """
+      SELECT 
+         t.topic_id AS id, t.slug, t.name, t.description,
+         t.cover_url AS cover,
+         (
+            SELECT COUNT(*)
+            FROM articles ar
+            WHERE ar.topic_id = t.topic_id
+         ) AS post_count
+      FROM topics t
+      ORDER BY post_count DESC
+      """
+      data = db_query(sql)
+      return success({
+         "topics": data
+      })

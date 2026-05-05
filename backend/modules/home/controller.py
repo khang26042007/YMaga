@@ -10,3 +10,7 @@ def get_featured():
 @router.get("/latest")
 def get_latest():
     return Home.get_latest()
+
+@router.get("/topics")
+def get_latest():
+    return Home.get_topics()
