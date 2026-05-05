@@ -5,3 +5,5 @@ bcrypt
 supabase
 elasticsearch==8.7.0
 python-multipart
+uvicorn
+dotenv

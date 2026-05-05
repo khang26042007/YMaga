@@ -85,9 +85,17 @@
 ---
 
 #### Danh sách topic
-`/home/topics`
+`/home/topics?limit={limit}&offset={offset}`
 - Request method: `GET`
-- Trả về danh sách các topic
+- Trả về danh sách các topic có phân trang
+
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`limit`|Số lượng bài viết trả về trong 1 trang|
+|`offset`|Số trang|
+
 - Ví dụ response:
 
 ##### Thành công (mã 200):
@@ -251,9 +259,16 @@
 ---
 
 #### Danh sách bài viết trong topic
-`/topic/{id}/posts`
+`/topic/{id}/posts?limit={limit}&offset={offset}`
 - Request method: `GET`
-- Trả về thông tin topic theo `id`
+- Trả về danh sách các bài viết trong topic theo `id`
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`limit`|Số lượng bài viết trả về trong 1 trang|
+|`offset`|Số trang|
+
 - Ví dụ response:
 
 ##### Thành công (mã 200):
@@ -598,13 +613,20 @@
 ---
 
 #### Hiển thị bình luận trong bài viết
-`/post/{id}/comments`
+`/post/{id}/comments?limit={limit}&offset={offset}`
 - Request method: `GET`
 - Trả về: 
     - số lượng bình luận
     - điểm đánh giá trung bình
-    - danh sách bình luận trong topic
+    - danh sách bình luận trong topic (có phân trang)
 - Các bình luận vi phạm sẽ bị giữ lại phía admin, không được hiển thị
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`limit`|Số lượng bài viết trả về trong 1 trang|
+|`offset`|Số trang|
+
 - Ví dụ response:
 
 ##### Thành công (mã 200):
@@ -1057,11 +1079,17 @@
 ---
 
 #### Danh sách Topic ưa thích
-`/user/liked-topics`
+`/user/liked-topics?limit={limit}&offset={offset}`
 - Request method: `GET`
 - Trả về danh sách topic ưa thích của người dùng
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`limit`|Số lượng bài viết trả về trong 1 trang|
+|`offset`|Số trang|
 - Ví dụ response:
 
 ##### Thành công (mã 200):
@@ -1111,11 +1139,17 @@
 ---
 
 #### Danh sách bài viết ưa thích
-`/user/liked-posts`
+`/user/liked-posts?limit={limit}&offset={offset}`
 - Request method: `GET`
 - Trả về danh sách bài viết ưa thích của người dùng
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`limit`|Số lượng bài viết trả về trong 1 trang|
+|`offset`|Số trang|
 - Ví dụ response:
 
 ##### Thành công (mã 200):

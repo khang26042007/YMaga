@@ -56,9 +56,9 @@ async def delete_topic(id, req: Request):
     return TopicService.delete_topic(id, token)
 
 @router.get("/topic/{id}/posts")
-async def get_topic_posts(id, req: Request):
+async def get_topic_posts(id, limit: int, offset: int, req: Request):
     token = req.cookies.get("admin-access-token")
-    return TopicService.get_topic_posts(id, token)
+    return TopicService.get_topic_posts(id, limit, offset, token)
 
 @router.post("/topic/{id}/add-link")
 async def add_link_topic(id, req: Request):

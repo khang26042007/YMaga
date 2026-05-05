@@ -84,13 +84,20 @@
 ---
 
 #### Danh sách topic
-`/admin/topics`
+`/admin/topics?limit={limit}&offset={offset}`
 - Request method: `GET`
 - Hiển thị toàn bộ thông tin về topic phục vụ cho việc quản lý
 - Lưu ý cho frontend:
     - Sau khi sửa đổi/thêm mới tài nguyên, cần update lại danh sách bằng cách gọi lại đến API
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
+
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`limit`|Số lượng bài viết trả về trong 1 trang|
+|`offset`|Số trang|
 
 - Ví dụ response:
 ##### Thành công (mã 200):
@@ -344,13 +351,20 @@
 ---
 
 #### Danh sách bài viết trong topic
-`/admin/topic/{id}/posts`
+`/admin/topic/{id}/posts?limit={limit}&offset={offset}`
 - Request method: `GET`
 - Hiển thị danh sách các bài viết trong topic phục vụ cho việc quản lý
 - Lưu ý cho frontend:
     - Sau khi sửa đổi/thêm mới tài nguyên, cần update lại danh sách bằng cách gọi lại đến API
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
+
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`limit`|Số lượng bài viết trả về trong 1 trang|
+|`offset`|Số trang|
 
 - Ví dụ response:
 ##### Thành công (mã 200):
@@ -552,13 +566,20 @@
 ---
 
 #### Danh sách bài viết
-`/admin/posts`
+`/admin/posts?limit={limit}&offset={offset}`
 - Request method: `GET`
 - Hiển thị toàn bộ thông tin về topic phục vụ cho việc quản lý
 - Lưu ý cho frontend:
     - Sau khi sửa đổi/thêm mới tài nguyên, cần update lại danh sách bằng cách gọi lại đến API
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
+
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`limit`|Số lượng bài viết trả về trong 1 trang|
+|`offset`|Số trang|
 
 - Ví dụ response:
 ##### Thành công (mã 200):
@@ -952,11 +973,18 @@
 ---
 
 #### Danh sách bình luận bị gắn cờ
-`/admin/flagged-comments`
+`/admin/flagged-comments?limit={limit}&offset={offset}`
 - Request method: `GET`
 - Trả về danh sách các bình luận bị gắn cờ (`review`) trên các topic và bài viết
 - Yêu cầu xác thực người dùng bằng `access-token` chứa trong cookie
 - Trường hợp xác thực thất bại, trả về thông báo **Lỗi xác thực**, mã **401**
+
+- Query params:
+
+| Key | Value |
+|:----|:------|
+|`limit`|Số lượng bài viết trả về trong 1 trang|
+|`offset`|Số trang|
 
 - Ví dụ response:
 ##### Thành công (mã 200):
