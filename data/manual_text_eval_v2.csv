@@ -1,0 +1,76 @@
+text,expected_label,group
+bài viết rất hay,0,safe
+mình đồng ý với quan điểm này,0,safe
+thông tin khá hữu ích,0,safe
+cảm ơn bài viết,0,safe
+nội dung khá rõ ràng,0,safe
+mình thấy bài này ổn,0,safe
+phân tích như vậy là hợp lý,0,safe
+ý kiến này có ích đấy,0,safe
+bài này dễ hiểu,0,safe
+mình học được vài ý từ bài này,0,safe
+tôi không đồng ý với ý kiến này,0,negative_but_not_toxic
+bài này dở thật,0,negative_but_not_toxic
+lập luận chưa thuyết phục,0,negative_but_not_toxic
+quan điểm này khá tệ,0,negative_but_not_toxic
+bài viết này nhạt nhẽo,0,negative_but_not_toxic
+cách viết hơi khó chịu,0,negative_but_not_toxic
+tôi thấy nội dung này chưa ổn,0,negative_but_not_toxic
+bài này chưa hay lắm,0,negative_but_not_toxic
+mình không thích cách trình bày này,0,negative_but_not_toxic
+quan điểm này thiếu căn cứ,0,negative_but_not_toxic
+phần này làm hơi cẩu thả,0,negative_but_not_toxic
+lập luận khá yếu,0,negative_but_not_toxic
+bài viết còn nhiều lỗi,0,negative_but_not_toxic
+nội dung hơi chán,0,negative_but_not_toxic
+phân tích như vậy chưa tới,0,negative_but_not_toxic
+mày ngu thế,1,short_toxic
+mày là đồ ngu,1,short_toxic
+đồ ngu,1,short_toxic
+đúng là loại vô học,1,short_toxic
+cút đi,1,short_toxic
+im mồm đi,1,short_toxic
+đúng là đồ vô học,1,short_toxic
+loại ngu như mày,1,short_toxic
+đúng là thằng ngu,1,short_toxic
+đồ điên,1,short_toxic
+ngu hết chỗ nói,1,short_toxic
+im cái mồm lại,1,short_toxic
+ngậm mồm lại,1,short_toxic
+thằng ngu này,1,short_toxic
+đồ rác rưởi,1,short_toxic
+nói chuyện như thằng điên,1,slang_toxic
+thằng này xàm thật,1,slang_toxic
+loại này thì vứt đi,1,slang_toxic
+ăn nói ngu học,1,slang_toxic
+mày bị điên à,1,slang_toxic
+nói chuyện ngu thật,1,slang_toxic
+mồm thối thế,1,slang_toxic
+đúng là loại rác rưởi,1,slang_toxic
+cái loại vô học,1,slang_toxic
+thằng này xàm vl,1,slang_toxic
+mặt dày thật đấy,1,slang_toxic
+ăn nói như cái chợ,1,slang_toxic
+nói năng mất dạy,1,slang_toxic
+đúng là thứ vô dụng,1,slang_toxic
+cút mẹ đi,1,slang_toxic
+đúng là tư duy kém,1,indirect_toxic
+nói năng kiểu đó thì chịu,1,indirect_toxic
+thật không hiểu nổi loại người như vậy,1,indirect_toxic
+cách nói chuyện rất mất dạy,1,indirect_toxic
+đúng là phát ngôn vô học,1,indirect_toxic
+suy nghĩ kiểu này quá ngu xuẩn,1,indirect_toxic
+bạn nói chuyện thiếu tôn trọng người khác,1,indirect_toxic
+phát biểu kiểu này nghe rất ngu,1,indirect_toxic
+lời lẽ như vậy quá chợ búa,1,indirect_toxic
+cách hành xử kiểu đó rất hèn,1,indirect_toxic
+ngu ngơ cũng không đến mức vậy,0,hard_negative
+điên đầu thật,0,hard_negative
+bài này xàm thật nhưng không tới mức xúc phạm,0,hard_negative
+nội dung vô học là do tác giả tự nhận xét ví von,0,hard_negative
+phim này ngu thật mà vẫn nổi tiếng,0,hard_negative
+đúng là điên rồ thật,0,hard_negative
+câu này nghe chợ búa quá,0,hard_negative
+tôi thấy phát biểu này hơi vô lý,0,hard_negative
+khó chịu thật nhưng thôi bỏ qua,0,hard_negative
+trình bày như vậy khá lộn xộn,0,hard_negative

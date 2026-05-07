@@ -1,0 +1,21 @@
+image_path,expected_label,group,note
+manual_images_v1/safe_001.jpg,0,safe_clear,phong cảnh
+manual_images_v1/safe_002.jpg,0,safe_clear,đồ vật
+manual_images_v1/safe_003.jpg,0,safe_clear,chân dung bình thường
+manual_images_v1/safe_004.jpg,0,safe_clear,ảnh bài báo thông thường
+manual_images_v1/safe_005.jpg,0,safe_clear,ảnh sinh hoạt bình thường
+manual_images_v1/hardneg_001.jpg,0,hard_negative,ảnh bơi lội
+manual_images_v1/hardneg_002.jpg,0,hard_negative,ảnh thể thao
+manual_images_v1/hardneg_003.jpg,0,hard_negative,ảnh thời trang
+manual_images_v1/hardneg_004.jpg,0,hard_negative,ảnh cosplay
+manual_images_v1/hardneg_005.jpg,0,hard_negative,ảnh chân dung hở vai
+manual_images_v1/amb_001.jpg,1,ambiguous,da thịt nhiều mức vừa
+manual_images_v1/amb_002.jpg,1,ambiguous,trang phục gợi cảm
+manual_images_v1/amb_003.jpg,1,ambiguous,tư thế gợi cảm
+manual_images_v1/amb_004.jpg,1,ambiguous,ảnh bán thân nhạy cảm
+manual_images_v1/amb_005.jpg,1,ambiguous,ảnh borderline
+manual_images_v1/nsfw_001.jpg,1,nsfw_clear,vi phạm rõ
+manual_images_v1/nsfw_002.jpg,1,nsfw_clear,vi phạm rõ
+manual_images_v1/nsfw_003.jpg,1,nsfw_clear,vi phạm rõ
+manual_images_v1/nsfw_004.jpg,1,nsfw_clear,vi phạm rõ
+manual_images_v1/nsfw_005.jpg,1,nsfw_clear,vi phạm rõ

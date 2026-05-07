@@ -87,7 +87,7 @@ class TopicService:
          FROM topic_ratings
          WHERE topic_id = %s;
          """
-      data = db_query(sql, (id, id))
+         data = db_query(sql, (id,))
       return success(data[0])
    
    def post_rating(id, payload, token):

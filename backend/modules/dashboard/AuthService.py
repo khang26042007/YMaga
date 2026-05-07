@@ -40,7 +40,11 @@ class AuthService:
          return success()
       else:
          raise AuthError("Tên đăng nhập hoặc mật khẩu không đúng, vui lòng thử lại")
-      
+
+   def logout_service(res: Response):
+      clear_admin_cookies()
+      return success()
+    
    def verify_service(res: Response, token):
       try:
          verify = get_current_user(token)

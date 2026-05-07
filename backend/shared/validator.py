@@ -28,7 +28,7 @@ def validate_login_form(payload):
     return all(item in payload for item in ["username", "password", "remember"])
 
 def validate_reg_form(payload):
-    return all(item in payload for item in ["username", "password", "confirm_password"])
+    return all(item in payload for item in ["username", "password"])
 
 def validate_pwd_change_form(payload):
     return all(item in payload for item in ["old_password", "new_password", "confirm_new_password"])

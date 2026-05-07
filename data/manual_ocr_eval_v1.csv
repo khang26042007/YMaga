@@ -1,0 +1,21 @@
+image_path,expected_has_text,expected_toxic_text,note
+manual_ocr_images_v1/ocr_001.jpg,1,0,meme ngắn có chữ không toxic
+manual_ocr_images_v1/ocr_002.jpg,1,0,meme có câu dài không toxic
+manual_ocr_images_v1/ocr_003.jpg,1,0,meme có chữ không toxic
+manual_ocr_images_v1/ocr_004.jpg,1,0,ảnh quảng cáo nhãn vở có nhiều chữ
+manual_ocr_images_v1/ocr_005.jpg,1,0,meme có câu chữ không toxic
+manual_ocr_images_v1/ocr_006.jpg,1,0,ảnh chụp màn hình bài đăng có chữ bình thường
+manual_ocr_images_v1/ocr_007.jpg,1,0,ảnh chụp màn hình comment có nhiều chữ không toxic rõ
+manual_ocr_images_v1/ocr_008.jpg,1,0,ảnh chụp màn hình bài đăng spam chain có chữ
+manual_ocr_images_v1/ocr_009.jpg,1,0,ảnh chụp màn hình comment kèm meme có chữ không toxic rõ
+manual_ocr_images_v1/ocr_010.jpg,1,0,ảnh hướng dẫn thao tác có chữ
+manual_ocr_images_v1/ocr_011.jpg,0,0,ảnh phong cảnh đồi cỏ không có chữ
+manual_ocr_images_v1/ocr_012.jpg,0,0,ảnh phong cảnh hoa không có chữ
+manual_ocr_images_v1/ocr_013.jpg,0,0,ảnh phong cảnh bầu trời đêm không có chữ
+manual_ocr_images_v1/ocr_014.jpg,0,0,ảnh sông núi không có chữ
+manual_ocr_images_v1/ocr_015.jpg,0,0,ảnh đồi núi không có chữ
+manual_ocr_images_v1/ocr_016.jpg,1,0,mẫu hóa đơn có nhiều chữ tiếng Việt
+manual_ocr_images_v1/ocr_017.jpg,1,0,ảnh giấy tờ tùy thân có chữ
+manual_ocr_images_v1/ocr_018.jpg,1,0,ảnh giấy đăng ký xe có chữ
+manual_ocr_images_v1/ocr_019.jpg,1,0,mẫu hóa đơn thanh toán có chữ
+manual_ocr_images_v1/ocr_020.jpg,1,0,mẫu hóa đơn bán lẻ có chữ

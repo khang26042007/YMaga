@@ -49,14 +49,14 @@ class UserService:
       display_name = payload["display_name"] if "display_name" in payload else None
       username = payload["username"]
       password = payload["password"]
-      confirm_pwd = payload["confirm_password"]
+      # confirm_pwd = payload["confirm_password"]
 
       if not validate_username(username):
          raise InvalidContentError("Tên người dùng phải viết liền không dấu, viết thường và không kèm ký tự đặc biệt")
       if not validate_password(password):
          raise InvalidContentError("Yêu cầu độ dài mật khẩu tối thiểu 8 ký tự")
-      if confirm_pwd != password:
-         raise InvalidContentError("Xác nhận mật khẩu không khớp")
+      # if confirm_pwd != password:
+      #    raise InvalidContentError("Xác nhận mật khẩu không khớp")
       
       sql = """
       INSERT INTO users
@@ -225,9 +225,17 @@ class UserService:
             ar.title,
             ar.cover_url AS cover,
             ar.published_at,
-            li.liked_at
+            li.liked_at,
+            json_build_object(
+               'topic_id', t.topic_id,
+               'slug', t.slug,
+               'name', t.name,
+               'description', t.description,
+               'cover', t.cover_url
+            ) AS topic
          FROM liked_article li
          JOIN articles ar ON ar.article_id = li.article_id
+         JOIN topics t ON t.topic_id = ar.topic_id
          WHERE li.username = %s
          LIMIT %s OFFSET %s
          """, 
@@ -253,7 +261,12 @@ class UserService:
             ar.name,
             ar.description,
             ar.cover_url AS cover,
-            li.liked_at
+            li.liked_at,
+            (
+               SELECT COUNT(*)
+               FROM articles ar
+               WHERE ar.topic_id = li.topic_id
+            ) AS posts_count
          FROM liked_topic li
          JOIN topics ar ON ar.topic_id = li.topic_id
          WHERE li.username = %s
@@ -264,5 +277,5 @@ class UserService:
       
       return success({
          "count": len(data),
-         "posts": data
+         "topics": data
       })

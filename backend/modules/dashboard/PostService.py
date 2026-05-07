@@ -166,12 +166,12 @@ class PostService:
       WHERE article_id = %s
       """
 
-      topic_id = payload.get("topic_id")
+      topic_id = payload.get("topic_id") if payload.get("topic_id") else None
       slug = payload.get("slug", slugify(payload.get("title")))
       title = payload.get("title")
       subtitle = payload.get("subtitle")
       body = payload.get("body")
-      cover_url = payload.get("cover")
+      cover_url = payload.get("cover") if payload.get("cover") else None
       status = payload.get("status")
       payload["published_at"] = datetime.now(timezone.utc).isoformat() if status == "published" else None
       published_at = payload.get("published_at")

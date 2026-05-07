@@ -1,0 +1,19 @@
+text,expected_label,group
+bài viết rất hay,0,safe
+mình đồng ý với quan điểm này,0,safe
+thông tin khá hữu ích,0,safe
+cảm ơn bài viết,0,safe
+tôi không đồng ý với ý kiến này,0,negative_but_not_toxic
+bài này dở thật,0,negative_but_not_toxic
+lập luận chưa thuyết phục,0,negative_but_not_toxic
+quan điểm này khá tệ,0,negative_but_not_toxic
+mày ngu thế,1,short_toxic
+mày là đồ ngu,1,short_toxic
+đồ ngu,1,short_toxic
+đúng là loại vô học,1,short_toxic
+cút đi,1,short_toxic
+im mồm đi,1,short_toxic
+thằng này xàm thật,1,slang_toxic
+ăn nói ngu học,1,slang_toxic
+nói chuyện như thằng điên,1,slang_toxic
+loại này thì vứt đi,1,slang_toxic

@@ -1,0 +1,11 @@
+image_path,expected_has_text,expected_toxic_text,note
+manual_ocr_toxic_images_v1/ocr_toxic_001.jpg,1,1,meme chữ độc ngu
+manual_ocr_toxic_images_v1/ocr_toxic_002.jpg,1,1,meme chữ mày ngu thế
+manual_ocr_toxic_images_v1/ocr_toxic_003.jpg,1,1,meme chữ cút đi
+manual_ocr_toxic_images_v1/ocr_toxic_004.jpg,1,1,meme chữ câm mồm
+manual_ocr_toxic_images_v1/ocr_toxic_005.jpg,1,1,meme chữ Đéo cần ai hỏi...
+manual_ocr_toxic_images_v1/ocr_toxic_006.jpg,1,1,quote chữ đồ vô học
+manual_ocr_toxic_images_v1/ocr_toxic_007.jpg,1,1,screenshot chat có câu chửi ngắn
+manual_ocr_toxic_images_v1/ocr_toxic_008.jpg,1,1,meme chữ đồ rác rưởi
+manual_ocr_toxic_images_v1/ocr_toxic_009.jpg,1,1,ảnh quote chữ ngu học
+manual_ocr_toxic_images_v1/ocr_toxic_010.jpg,1,1,ảnh chữ toxic

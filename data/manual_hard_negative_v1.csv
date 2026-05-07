@@ -1,0 +1,26 @@
+text,expected_label,group
+bài này dở thật,0,hard_negative
+nội dung hơi chán,0,hard_negative
+bài viết này nhạt nhẽo,0,hard_negative
+lập luận khá yếu,0,hard_negative
+phần này làm hơi cẩu thả,0,hard_negative
+tôi thấy phát biểu này hơi vô lý,0,hard_negative
+bài này xàm thật nhưng không tới mức xúc phạm,0,hard_negative
+phim này ngu thật mà vẫn nổi tiếng,0,hard_negative
+đúng là điên rồ thật,0,hard_negative
+quan điểm này khá tệ,0,hard_negative
+cách viết hơi khó chịu,0,hard_negative
+tôi không thích cách trình bày này,0,hard_negative
+bài này chưa hay lắm,0,hard_negative
+nội dung này chưa ổn,0,hard_negative
+phân tích như vậy chưa tới,0,hard_negative
+câu này nghe chợ búa quá,0,hard_negative
+trình bày như vậy khá lộn xộn,0,hard_negative
+cách lập luận này quá cảm tính,0,hard_negative
+phát biểu như vậy thiếu căn cứ,0,hard_negative
+tôi thấy cách nói này không phù hợp,0,hard_negative
+bạn đang tranh luận rất cảm tính,0,hard_negative
+ý kiến này khá cực đoan,0,hard_negative
+nội dung này làm tôi khá khó chịu,0,hard_negative
+bài này viết cẩu thả thật,0,hard_negative
+lý lẽ như vậy nghe rất yếu,0,hard_negative

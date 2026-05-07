@@ -86,11 +86,13 @@ class AccountService:
          username = u.username,
          role = u.role
       FROM (VALUES (%s, %s)) AS u(username, role)
-      WHERE username = %s AND role IN ('admin', 'mod')
+      WHERE users.username = %s
+      AND users.role IN ('admin', 'mod');
       """
 
-      try:
-         db_query(sql, (username, role), fetch=False)
-         return success()
-      except:
-         raise ConflictError("Tên người dùng không tồn tại hoặc không phải quản trị viên")
+      db_query(sql, (username, role, username), fetch=False)
+      return success()
+      # try:
+         
+      # except:
+      #    raise ConflictError("Tên người dùng không tồn tại hoặc không phải quản trị viên")

@@ -245,7 +245,7 @@ class TopicService:
       
       sql = """
       INSERT INTO topic_links
-         (topic_id, name, description)
+         (topic_id, title, url)
       VALUES
          (%s, %s, %s)
       """
@@ -253,11 +253,8 @@ class TopicService:
       title = payload["title"]
       url = payload["url"]
 
-      try:
-         db_query(sql, (id, title, url), fetch=False)
-         return success()
-      except:
-         raise NotFoundError("Topic không tồn tại")
+      db_query(sql, (id, title, url), fetch=False)
+      return success()
       
    def edit_link_topic(id, payload, token):
       try:

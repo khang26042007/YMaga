@@ -1,0 +1,8 @@
+1. Đứng ở root project
+2. Chạy PowerShell
+3. Run:
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   .\setup_ai_service.ps1
+4. Model nằm ở models/phobert_voz_seed_v4_best
+5. File service chính là ml/moderation_service.py
+6. Contract input/output xem trong docs/AI Backend Handoff.md

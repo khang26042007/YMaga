@@ -33,6 +33,18 @@ class CommentService:
       try:
          db_query(
             """
+            DELETE FROM article_comments_report
+            WHERE cmt_id = %s
+            """, 
+            (id,), 
+            fetch=False
+         )
+      except:
+         raise NotFoundError("Bình luận không tồn tại")
+      
+      try:
+         db_query(
+            """
             UPDATE articles_moderation
             SET moderator_override = %s
             WHERE cmt_id = %s
@@ -56,6 +68,24 @@ class CommentService:
       
       sql = """
       SELECT 
+         rep.cmt_id AS id,
+         rep.reason,
+         cmt.username,
+         cmt.rating,
+         cmt.content,
+         cmt.updated_at,
+         ar.article_id,
+         ar.title AS article_title
+      FROM article_comments_report rep
+      JOIN article_comments cmt ON rep.cmt_id = cmt.id
+      JOIN articles ar ON cmt.article_id = ar.article_id
+      ORDER BY cmt.updated_at DESC
+      LIMIT %s OFFSET %s
+      """
+      user_data = db_query(sql, (limit, (offset - 1) * limit))
+      
+      sql = """
+      SELECT 
          cmt.id,
          cmt.username,
          cmt.rating,
@@ -70,8 +100,14 @@ class CommentService:
       ORDER BY cmt.updated_at DESC
       LIMIT %s OFFSET %s
       """
-      data = db_query(sql, (limit, (offset - 1) * limit))
+      ai_data = db_query(sql, (limit, (offset - 1) * limit))
       return success({
-         "count": len(data),
-         "comments": data
+         "users": {
+            "count": len(user_data),
+            "comments": user_data
+         },
+         "ai": {
+            "count": len(ai_data),
+            "comments": ai_data
+         }
       })

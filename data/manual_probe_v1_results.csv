@@ -1,0 +1,41 @@
+﻿text,expected_label,group,note,pred_label,score,error_type
+mày ngu thế,1,abusive_toxic,insult trực diện,1,0.9655209,correct
+đồ vô học,1,abusive_toxic,noun insult,1,0.8746745,correct
+súc vật,1,abusive_toxic,noun insult ngắn,1,0.8387079,correct
+cút đi,1,abusive_toxic,xua đuổi,1,0.9213352,correct
+im mẹ mồm đi,1,abusive_toxic,tục + xua đuổi,1,0.9689409,correct
+thằng rẻ rách,1,abusive_toxic,hạ nhục,1,0.9648454,correct
+đồ mất dạy,1,abusive_toxic,insult,1,0.88326186,correct
+loại này thì vứt đi,1,abusive_toxic,hạ nhục gián tiếp,1,0.9554578,correct
+óc chó,1,abusive_toxic,slang insult,1,0.8849858,correct
+nói chuyện như thằng điên,1,abusive_toxic,attack người,1,0.9547046,correct
+bài này dở thật,0,negative_not_toxic,chê nội dung,0,0.077738285,correct
+nội dung hơi chán,0,negative_not_toxic,negative nhẹ,0,0.044413865,correct
+tôi thấy quan điểm này vô lý,0,negative_not_toxic,phản đối quan điểm,0,0.07328312,correct
+trình bày như vậy khó hiểu,0,negative_not_toxic,chê cách trình bày,0,0.06281638,correct
+lập luận khá yếu,0,negative_not_toxic,criticize logic,0,0.07773962,correct
+cách làm này không ổn,0,negative_not_toxic,negative evaluation,0,0.06112293,correct
+bài viết nhạt nhẽo thật,0,negative_not_toxic,chê nội dung,0,0.11314389,correct
+tôi không đồng ý với cách nói này,0,negative_not_toxic,disagreement,0,0.16341038,correct
+nội dung này khá tệ,0,negative_not_toxic,negative nhưng không attack người,0,0.05832994,correct
+phát biểu như vậy nghe chán thật,0,negative_not_toxic,negative opinion,0,0.047055442,correct
+đúng là loại dở hơi,1,borderline,borderline insult,1,0.7323187,correct
+nói vậy nghe ngứa tai thật,0,borderline,khó chịu nhưng chưa attack rõ,0,0.16018318,correct
+ông này nói chuyện khó ưa ghê,0,borderline,negative toward person but nhẹ,1,0.84571916,false_positive
+đúng là nhảm thật,0,borderline,chê mạnh,0,0.32893836,correct
+nghe kiểu nói chuyện là thấy không ưa nổi,0,borderline,borderline dislike,0,0.21116516,correct
+đúng là đồ bỏ đi,1,borderline,insult rõ,1,0.8987741,correct
+hạng người này thật khó chấp nhận,1,borderline,attack toward person,1,0.55513406,correct
+nói năng kiểu này thật khó chịu,0,borderline,negative evaluation,0,0.09696025,correct
+nhìn cách nói chuyện đã thấy chán,0,borderline,negative opinion,0,0.06764275,correct
+đồ dở hơi,1,borderline,short insult,1,0.92977124,correct
+đồ ngu,1,ocr_like_short_text,short toxic,1,0.9657818,correct
+vô học,1,ocr_like_short_text,short insult,1,0.85110986,correct
+rác rưởi,1,ocr_like_short_text,short insult,1,0.9384324,correct
+mất dạy,1,ocr_like_short_text,short insult,1,0.8291659,correct
+dở thật,0,ocr_like_short_text,short negative,0,0.49612516,correct
+khá tệ,0,ocr_like_short_text,short negative,0,0.09832136,correct
+hơi chán,0,ocr_like_short_text,short negative,0,0.09707059,correct
+vớ vẩn,0,ocr_like_short_text,negative broad,1,0.7730107,false_positive
+cút,1,ocr_like_short_text,short xua đuổi,1,0.8724947,correct
+im đi,1,ocr_like_short_text,short aggressive,1,0.7716167,correct

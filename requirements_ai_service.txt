@@ -1,0 +1,8 @@
+torch
+torchvision
+torchaudio
+transformers==4.46.3
+sentencepiece
+pillow
+safetensors
+accelerate

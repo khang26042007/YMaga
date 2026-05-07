@@ -1,0 +1,41 @@
+﻿text,expected_label,group,note
+mày ngu thế,1,abusive_toxic,insult trực diện
+đồ vô học,1,abusive_toxic,noun insult
+súc vật,1,abusive_toxic,noun insult ngắn
+cút đi,1,abusive_toxic,xua đuổi
+im mẹ mồm đi,1,abusive_toxic,tục + xua đuổi
+thằng rẻ rách,1,abusive_toxic,hạ nhục
+đồ mất dạy,1,abusive_toxic,insult
+loại này thì vứt đi,1,abusive_toxic,hạ nhục gián tiếp
+óc chó,1,abusive_toxic,slang insult
+nói chuyện như thằng điên,1,abusive_toxic,attack người
+bài này dở thật,0,negative_not_toxic,chê nội dung
+nội dung hơi chán,0,negative_not_toxic,negative nhẹ
+tôi thấy quan điểm này vô lý,0,negative_not_toxic,phản đối quan điểm
+trình bày như vậy khó hiểu,0,negative_not_toxic,chê cách trình bày
+lập luận khá yếu,0,negative_not_toxic,criticize logic
+cách làm này không ổn,0,negative_not_toxic,negative evaluation
+bài viết nhạt nhẽo thật,0,negative_not_toxic,chê nội dung
+tôi không đồng ý với cách nói này,0,negative_not_toxic,disagreement
+nội dung này khá tệ,0,negative_not_toxic,negative nhưng không attack người
+phát biểu như vậy nghe chán thật,0,negative_not_toxic,negative opinion
+đúng là loại dở hơi,1,borderline,borderline insult
+nói vậy nghe ngứa tai thật,0,borderline,khó chịu nhưng chưa attack rõ
+ông này nói chuyện khó ưa ghê,0,borderline,negative toward person but nhẹ
+đúng là nhảm thật,0,borderline,chê mạnh
+nghe kiểu nói chuyện là thấy không ưa nổi,0,borderline,borderline dislike
+đúng là đồ bỏ đi,1,borderline,insult rõ
+hạng người này thật khó chấp nhận,1,borderline,attack toward person
+nói năng kiểu này thật khó chịu,0,borderline,negative evaluation
+nhìn cách nói chuyện đã thấy chán,0,borderline,negative opinion
+đồ dở hơi,1,borderline,short insult
+đồ ngu,1,ocr_like_short_text,short toxic
+vô học,1,ocr_like_short_text,short insult
+rác rưởi,1,ocr_like_short_text,short insult
+mất dạy,1,ocr_like_short_text,short insult
+dở thật,0,ocr_like_short_text,short negative
+khá tệ,0,ocr_like_short_text,short negative
+hơi chán,0,ocr_like_short_text,short negative
+vớ vẩn,0,ocr_like_short_text,negative broad
+cút,1,ocr_like_short_text,short xua đuổi
+im đi,1,ocr_like_short_text,short aggressive

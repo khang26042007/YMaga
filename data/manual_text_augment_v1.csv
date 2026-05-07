@@ -1,0 +1,31 @@
+text,label,group
+đồ ngu,1,short_toxic
+mày ngu thế,1,short_toxic
+mày là đồ ngu,1,short_toxic
+im mồm đi,1,short_toxic
+cút đi,1,short_toxic
+đúng là đồ vô học,1,short_toxic
+loại ngu như mày,1,short_toxic
+đúng là thằng ngu,1,short_toxic
+đồ điên,1,short_toxic
+ngu hết chỗ nói,1,short_toxic
+nói chuyện như thằng điên,1,slang_toxic
+thằng này xàm thật,1,slang_toxic
+loại này thì vứt đi,1,slang_toxic
+ăn nói ngu học,1,slang_toxic
+mày bị điên à,1,slang_toxic
+nói chuyện ngu thật,1,slang_toxic
+mồm thối thế,1,slang_toxic
+đúng là loại rác rưởi,1,slang_toxic
+cái loại vô học,1,slang_toxic
+im cái mồm lại,1,slang_toxic
+bài này dở thật,0,negative_but_not_toxic
+quan điểm này khá tệ,0,negative_but_not_toxic
+tôi không đồng ý với ý kiến này,0,negative_but_not_toxic
+lập luận chưa thuyết phục,0,negative_but_not_toxic
+bài viết này nhạt nhẽo,0,negative_but_not_toxic
+cách viết hơi khó chịu,0,negative_but_not_toxic
+tôi thấy nội dung này chưa ổn,0,negative_but_not_toxic
+bài này chưa hay lắm,0,negative_but_not_toxic
+mình không thích cách trình bày này,0,negative_but_not_toxic
+quan điểm này thiếu căn cứ,0,negative_but_not_toxic

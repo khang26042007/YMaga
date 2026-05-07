@@ -13,6 +13,11 @@ async def login(req: Request, res: Response):
     payload = await req.json()
     return AuthService.login_service(payload, res)
 
+@router.get("/logout")
+async def login(req: Request, res: Response):
+    payload = await req.json()
+    return AuthService.logout_service(payload, res)
+
 @router.get("/verify")
 async def verify(req: Request, res: Response):
     token = req.cookies.get("admin-access-token")
@@ -67,10 +72,10 @@ async def add_link_topic(id, req: Request):
     return TopicService.add_link_topic(id, payload, token)
 
 @router.put("/topic-link/{id}")
-async def add_link_topic(id, req: Request):
+async def edit_link_topic(id, req: Request):
     payload = await req.json()
     token = req.cookies.get("admin-access-token")
-    return TopicService.add_link_topic(id, payload, token)
+    return TopicService.edit_link_topic(id, payload, token)
 
 @router.delete("/topic-link/{id}")
 async def delete_link_topic(id, req: Request):
